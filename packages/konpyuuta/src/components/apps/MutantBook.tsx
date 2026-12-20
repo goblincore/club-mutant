@@ -1,7 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useKonpyuuTA } from '../../context/KonpyuuTAContext'
-import { SOCIAL_ICONS } from '../../lib/socialIcons'
-import { AppWordmark } from './AnalogAccents'
 import { SignalAvatar } from './SignalOrgan'
 import type { UserProfile, WallPost } from '../../types'
 
@@ -28,14 +26,37 @@ function escapeHtml(str: string): string {
   return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 }
 
-function GuestbookHeader() {
+// A little deterministic wobble so every photo and ribbon sits slightly differently, like pasted-in paper.
+function tilt(seed: string, range = 3): number {
+  let h = 0
+  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) | 0
+  return ((Math.abs(h) % 1000) / 1000 - 0.5) * 2 * range
+}
+
+function Photo({ seed, src, large }: { seed: string; src?: string; large?: boolean }) {
   return (
-    <header className="mb-brand">
-      <img src={SOCIAL_ICONS.mutantbook} alt="" />
-      <div>
-        <AppWordmark label="Guestbook" />
+    <div className={`gb-photo${large ? ' gb-photo-large' : ''}`} style={{ ['--tilt' as string]: `${tilt(seed, large ? 3 : 4).toFixed(2)}deg` }}>
+      <i className="gb-tape" aria-hidden="true" />
+      <div className="gb-photo-frame">
+        {src ? (
+          <img src={src} alt="" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }} />
+        ) : (
+          <SignalAvatar seed={seed} />
+        )}
       </div>
-    </header>
+    </div>
+  )
+}
+
+/** Shown while loading and for errors: the closed book, with the message stamped on the cover. */
+function ClosedBook({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="gb-root">
+      <div className="gb-cover">
+        <div className="gb-cover-title">Guestbook</div>
+        <div className="gb-cover-note">{children}</div>
+      </div>
+    </div>
   )
 }
 
@@ -182,246 +203,146 @@ export function MutantBook() {
     }
   }
 
-  if (loading) {
-    return (
-      <div className="mb-root">
-        <GuestbookHeader />
-        <div className="mb-loading">Loading profile...</div>
-      </div>
-    )
-  }
+  if (loading) return <ClosedBook>Opening the book…</ClosedBook>
+  if (error === 'Not logged in') return <ClosedBook>Sign in to read and sign the guestbook.</ClosedBook>
+  if (error) return <ClosedBook>{error}</ClosedBook>
+  if (!profileData) return <ClosedBook>This book couldn&apos;t be found.</ClosedBook>
 
-  if (error === 'Not logged in') {
-    return <div className="mb-root"><GuestbookHeader />
-      <div className="mb-sign-in"><p>Sign in to view profiles and posts.</p></div>
-    </div>
-  }
-
-  if (error) {
-    return (
-      <div className="mb-root">
-        <GuestbookHeader />
-        <div className="mb-error">{error}</div>
-      </div>
-    )
-  }
-
-  if (!profileData) {
-    return (
-      <div className="mb-root">
-        <GuestbookHeader />
-        <div className="mb-error">Profile not found</div>
-      </div>
-    )
-  }
+  const displayName = profileData.display_name || profileData.username || '???'
+  const TABS: { id: Tab; label: string }[] = [
+    { id: 'wall', label: 'Wall' },
+    { id: 'info', label: 'Info' },
+    { id: 'friends', label: 'Friends' },
+  ]
 
   return (
-    <div className="mb-root">
-      <GuestbookHeader />
-      {/* Lookup bar */}
-      <div className="mb-lookup">
-        {!isSelf && (
-          <button className="mb-back-btn" onClick={goToMyProfile}>
-            ← My Profile
-          </button>
-        )}
-        <input
-          className="mb-lookup-input"
-          placeholder="Search user by ID..."
-          value={lookupInput}
-          onChange={(e) => setLookupInput(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && handleLookup()}
-        />
-        <button className="mb-lookup-btn" onClick={handleLookup}>
-          Go
-        </button>
-      </div>
+    <div className="gb-root">
+      <div className="gb-book">
+        <nav className="gb-ribbons" aria-label="Guestbook sections">
+          {TABS.map((tab) => (
+            <button
+              key={tab.id}
+              className="gb-ribbon"
+              data-tone={tab.id}
+              aria-pressed={currentTab === tab.id}
+              onClick={() => setCurrentTab(tab.id)}
+            >
+              <span>{tab.label}</span>
+            </button>
+          ))}
+        </nav>
 
-      {/* Profile header */}
-      <div className="mb-header">
-        <div className="mb-avatar">
-          {profileData.avatar_url ? (
-            <img src={profileData.avatar_url} alt="" onError={(e) => {
-              (e.target as HTMLImageElement).style.display = 'none'
-            }} />
-          ) : (
-            <SignalAvatar seed={profileData.user_id} />
-          )}
-        </div>
-        <div className="mb-header-info">
-          <div className="mb-name">
-            {profileData.display_name || profileData.username || '???'}
-          </div>
-          <div className="mb-username">@{profileData.username || '???'}</div>
-          {profileData.metadata.bio && (
-            <div className="mb-bio">"{profileData.metadata.bio}"</div>
-          )}
-          {!isSelf && (
-            <div className="mb-header-actions">
-              <button className="mb-friend-btn">+ Add Friend</button>
+        {/* Left page: whose book this is */}
+        <section className="gb-page gb-left" aria-label="Profile">
+          <div className="gb-plate">✦ Guestbook ✦</div>
+          <Photo seed={profileData.user_id} src={profileData.avatar_url || undefined} large />
+          <h2 className="gb-name">{displayName}</h2>
+          <div className="gb-handle">@{profileData.username || '???'}</div>
+          {profileData.metadata.bio && <p className="gb-bio">{profileData.metadata.bio}</p>}
+          {!isSelf && <button className="gb-pill gb-friend">+ Add friend</button>}
+
+          <div className="gb-find">
+            {!isSelf && (
+              <button className="gb-link" onClick={goToMyProfile}>← Back to my book</button>
+            )}
+            <label className="gb-find-label" htmlFor="gb-lookup">Peek at another book</label>
+            <div className="gb-find-row">
+              <input
+                id="gb-lookup"
+                placeholder="user id…"
+                value={lookupInput}
+                onChange={(e) => setLookupInput(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && handleLookup()}
+              />
+              <button className="gb-pill" onClick={handleLookup}>Go</button>
             </div>
-          )}
-        </div>
-      </div>
+          </div>
+        </section>
 
-      {/* Tabs */}
-      <div className="mb-tabs">
-        <button
-          className={`mb-tab${currentTab === 'wall' ? ' active' : ''}`}
-          onClick={() => setCurrentTab('wall')}
-          title="Wall"
-        >
-          <span lang="ja">掲示板</span>
-        </button>
-        <button
-          className={`mb-tab${currentTab === 'info' ? ' active' : ''}`}
-          onClick={() => setCurrentTab('info')}
-        >
-          Info
-        </button>
-        <button
-          className={`mb-tab${currentTab === 'friends' ? ' active' : ''}`}
-          onClick={() => setCurrentTab('friends')}
-        >
-          Friends
-        </button>
-      </div>
+        <i className="gb-spine" aria-hidden="true" />
 
-      {/* Content */}
-      <div className="mb-content">
-        {currentTab === 'wall' && (
-          <div className="mb-wall">
-            {/* Compose */}
-            {currentUserId && (
-              <div className="mb-compose">
-                <textarea
-                  placeholder={
-                    isSelf
-                      ? "Write a post…"
-                      : `Write something on ${profileData.display_name || profileData.username}'s wall...`
-                  }
-                  value={composeText}
-                  onChange={(e) => setComposeText(e.target.value)}
-                />
-                <div className="mb-compose-actions">
-                  <button
-                    className="mb-post-btn"
-                    onClick={handlePost}
-                    disabled={!composeText.trim() || posting}
-                  >
-                    {posting ? 'Posting...' : 'Post'}
+        {/* Right page: the writing */}
+        <section className="gb-page gb-right" aria-label={TABS.find((t) => t.id === currentTab)?.label}>
+          {currentTab === 'wall' && (
+            <div className="gb-wall">
+              {currentUserId && (
+                <div className="gb-sign">
+                  <textarea
+                    aria-label="Write an entry"
+                    placeholder={isSelf ? 'Write something in your book…' : `Sign ${displayName}'s book…`}
+                    value={composeText}
+                    onChange={(e) => setComposeText(e.target.value)}
+                  />
+                  <button className="gb-seal" onClick={handlePost} disabled={!composeText.trim() || posting}>
+                    {posting ? '…' : 'Sign'}
                   </button>
                 </div>
-              </div>
-            )}
+              )}
 
-            {/* Posts */}
-            {wallPosts.length === 0 ? (
-              <div className="mb-empty">No wall posts yet.</div>
-            ) : (
-              wallPosts.map((post) => (
-                <div key={post.postId} className="mb-post">
-                  <div className="mb-post-avatar">
-                    <SignalAvatar seed={post.authorId} />
-                  </div>
-                  <div className="mb-post-body">
-                    <div
-                      className="mb-post-author"
-                      onClick={() => goToProfile(post.authorId)}
-                    >
-                      {post.authorUsername}
+              {wallPosts.length === 0 ? (
+                <p className="gb-empty">No entries yet. Be the first to sign!</p>
+              ) : (
+                wallPosts.map((post) => (
+                  <article key={post.postId} className="gb-entry">
+                    <Photo seed={post.authorId} />
+                    <div className="gb-entry-body">
+                      <button className="gb-author" onClick={() => goToProfile(post.authorId)}>{post.authorUsername}</button>
+                      <p className="gb-entry-text">{escapeHtml(post.content)}</p>
+                      <div className="gb-entry-meta">
+                        <span>{timeAgo(post.createdAt)} ago</span>
+                        {post.authorId === currentUserId && (
+                          <button className="gb-link" onClick={() => handleDelete(post.postId)}>tear out</button>
+                        )}
+                      </div>
                     </div>
-                    <div className="mb-post-content">
-                      {escapeHtml(post.content)}
-                    </div>
-                    <div className="mb-post-meta">
-                      <span>{timeAgo(post.createdAt)}</span>
-                      {post.authorId === currentUserId && (
-                        <button
-                          className="mb-delete-btn"
-                          onClick={() => handleDelete(post.postId)}
-                        >
-                          Delete
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              ))
-            )}
+                  </article>
+                ))
+              )}
 
-            {/* Load more */}
-            {wallCursor && (
-              <div className="mb-load-more">
-                <button onClick={loadWallPosts}>Load More</button>
-              </div>
-            )}
-          </div>
-        )}
+              {wallCursor && (
+                <button className="gb-pill gb-more" onClick={loadWallPosts}>Turn the page</button>
+              )}
+            </div>
+          )}
 
-        {currentTab === 'info' && (
-          <div className="mb-info">
-            {profileData.metadata.bio && (
-              <div className="mb-info-field">
-                <div className="mb-info-label">Bio</div>
-                <div className="mb-info-value">
-                  {profileData.metadata.bio}
-                </div>
-              </div>
-            )}
-            {profileData.metadata.favoriteSong && (
-              <div className="mb-info-field">
-                <div className="mb-info-label">Favorite Song</div>
-                <div className="mb-info-value">
-                  {profileData.metadata.favoriteSong}
-                </div>
-              </div>
-            )}
-            {profileData.metadata.links && profileData.metadata.links.length > 0 && (
-              <div className="mb-info-field">
-                <div className="mb-info-label">Links</div>
-                <div className="mb-info-value">
+          {currentTab === 'info' && (
+            <div className="gb-info">
+              {profileData.metadata.bio && (
+                <div className="gb-field"><div className="gb-label">Bio</div><div>{profileData.metadata.bio}</div></div>
+              )}
+              {profileData.metadata.favoriteSong && (
+                <div className="gb-field"><div className="gb-label">Favorite song</div><div>{profileData.metadata.favoriteSong}</div></div>
+              )}
+              {profileData.metadata.links && profileData.metadata.links.length > 0 && (
+                <div className="gb-field">
+                  <div className="gb-label">Links</div>
                   {profileData.metadata.links.map((link, i) => (
-                    <div key={i}>
-                      <a href={link.url} target="_blank" rel="noopener noreferrer">
-                        {link.label}
-                      </a>
-                    </div>
+                    <div key={i}><a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a></div>
                   ))}
                 </div>
-              </div>
-            )}
-            {!profileData.metadata.bio && !profileData.metadata.favoriteSong && !profileData.metadata.links?.length && (
-              <div className="mb-empty">No info yet.</div>
-            )}
-          </div>
-        )}
+              )}
+              {!profileData.metadata.bio && !profileData.metadata.favoriteSong && !profileData.metadata.links?.length && (
+                <p className="gb-empty">Nothing written here yet.</p>
+              )}
+            </div>
+          )}
 
-        {currentTab === 'friends' && (
-          <div className="mb-friends">
-            {friends.length === 0 ? (
-              <div className="mb-empty">No friends yet.</div>
-            ) : (
-              friends.map((friend) => (
-                <div
-                  key={friend.userId}
-                  className="mb-friend-card"
-                  onClick={() => goToProfile(friend.userId)}
-                >
-                  <div className="mb-friend-avatar">
-                    <SignalAvatar seed={friend.userId} />
-                  </div>
-                  <div className="mb-friend-name">
-                    {friend.displayName || friend.username}
-                  </div>
-                  <div className={`mb-friend-status ${friend.online ? 'online' : 'offline'}`}>
-                    {friend.online ? 'Online' : 'Offline'}
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        )}
+          {currentTab === 'friends' && (
+            <div className="gb-friends">
+              {friends.length === 0 ? (
+                <p className="gb-empty">No friends pasted in yet.</p>
+              ) : (
+                friends.map((friend) => (
+                  <button key={friend.userId} className="gb-friend-card" onClick={() => goToProfile(friend.userId)}>
+                    <Photo seed={friend.userId} />
+                    <span className="gb-friend-name">{friend.displayName || friend.username}</span>
+                    <span className={`gb-friend-status ${friend.online ? 'online' : 'offline'}`}>{friend.online ? 'online' : 'offline'}</span>
+                  </button>
+                ))
+              )}
+            </div>
+          )}
+        </section>
       </div>
     </div>
   )

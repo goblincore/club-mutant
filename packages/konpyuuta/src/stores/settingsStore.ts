@@ -56,7 +56,7 @@ export const useSettingsStore = create<SettingsStoreState>()(
       soundEnabled: true,
       cursorStyle: 'default',
       fontPreset: '__default__',
-      wallpaper: 'vortex',
+      wallpaper: 'clouds',
       theme: 'light',
 
       setPalette: (palette) => set({ palette }),

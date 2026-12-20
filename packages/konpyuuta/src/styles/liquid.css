@@ -176,17 +176,6 @@
 .cde-root.liquid-signal .ml-root .ml-compose-field { border-color: var(--signal-line); }
 .cde-root.liquid-signal .ml-root .ml-compose-body textarea { background: #070f08; border-radius: 10px; }
 .cde-root.liquid-signal .ml-root .ml-send-btn { background: #b1df79; color: #0b1907; box-shadow: none; }
-.cde-root.liquid-signal .mb-root .mb-brand-sticker { padding: 8px 11px; }
-.cde-root.liquid-signal .mb-root .mb-header { border-color: var(--signal-line); }
-.cde-root.liquid-signal :is(.mb-avatar,.mb-post-avatar,.mb-friend-avatar) { background: #1d2c14; border: 1px solid #99c05d60; border-radius: 50%; box-shadow: none; }
-.cde-root.liquid-signal :is(.mb-name,.mb-friend-name,.mb-post-author) { color: #d9efa9; }
-.cde-root.liquid-signal :is(.mb-tab,.mb-back-btn,.mb-compose textarea) { background: #0a140b; color: #cddfb7; border-color: var(--signal-line); box-shadow: none; }
-.cde-root.liquid-signal .mb-root .mb-tab.active { background: #2c411e; color: #b9ff78; }
-.cde-root.liquid-signal :is(.mb-post,.mb-compose,.mb-friend-card) { background: #13200f; border: 1px solid #78944d50; border-radius: 2px; box-shadow: none; }
-.cde-root.liquid-signal .mb-root .mb-post::before,.cde-root.liquid-signal .mb-root .mb-compose::before { display: none; }
-.cde-root.liquid-signal :is(.mb-bio,.mb-post-meta,.mb-info-label,.mb-empty,.mb-friend-status.offline,.mb-stats) { color: #a2b589; }
-.cde-root.liquid-signal .mb-root .mb-info-field { border-color: var(--signal-line); }
-.cde-root.liquid-signal .mb-root .mb-friend-status.online { color: #b6ff62; }
 
 @container tube (max-width: 600px) {
   .cde-root.liquid-signal .mt-root .mt-feature-video { grid-template-columns: 1fr; gap: 13px; }
@@ -208,15 +197,8 @@
 }
 
 .cde-root.liquid-signal .mt-root .mt-playlist-open, .cde-root.liquid-signal .mt-root .mt-track-open { border: 0; background: transparent; box-shadow: none; }
-
-
-.cde-root.liquid-signal .mb-root .mb-sign-in { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 24px; background: radial-gradient(ellipse at 50% 30%,#31502025,transparent 60%); }
-.cde-root.liquid-signal .mb-root .mb-sign-in h2 { font: normal 28px 'Times New Roman',serif; color: #e1f2c8; }
-.cde-root.liquid-signal .mb-root .mb-sign-in p { color: #a6b992; font: 12px/1.6 Arial,sans-serif; max-width: 320px; }
-
 /* Rendered stills back up the animated sprite and reduced-motion mode. */
-.cde-root.liquid-signal :is(button:not(:disabled),a[href],[role="button"],input[type="checkbox"],input[type="radio"],input[type="range"],select,
-  .mb-post-author,.mb-friend-card) { cursor: var(--signal-link-cursor); }
+
 .cde-root.liquid-signal :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(:disabled),textarea:not(:disabled),[contenteditable="true"]) { cursor: text; }
 .cde-root.liquid-signal :is(.mt-root,.mm-root,.mb-root,.ml-root) button:disabled,
 .cde-root.liquid-signal :is(input:disabled,textarea:disabled,select:disabled,[aria-disabled="true"]) { cursor: not-allowed; }

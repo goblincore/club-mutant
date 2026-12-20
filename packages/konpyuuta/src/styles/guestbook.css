@@ -1,0 +1,135 @@
+/* Guestbook: an open book on a desk. Paper stays paper in both themes (desktop.css undoes the light-mode inversion here). */
+.gb-root {
+  --gb-hand: 'Bradley Hand', 'Segoe Print', 'Marker Felt', 'Chalkboard SE', 'Comic Sans MS', 'Comic Neue', cursive;
+  font-family: var(--gb-hand);
+  container: guestbook / inline-size;
+  position: relative; height: 100%; min-height: 0; overflow: auto; box-sizing: border-box; padding: 22px 20px 26px;
+  color: #2c2b4a; -webkit-font-smoothing: auto;
+  background:
+    radial-gradient(ellipse at 50% 30%, #ffffff30, transparent 70%),
+    repeating-linear-gradient(45deg, #00000008 0 2px, transparent 2px 4px),
+    #6f9a86;
+}
+.gb-root :focus-visible { outline: 2px solid #b6532f; outline-offset: 2px; border-radius: 3px; }
+
+/* The book: leather cover, stacked page edges, a spine down the middle */
+.gb-book {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; max-width: 920px; min-height: 100%; margin: 0 auto; box-sizing: border-box;
+  padding: 12px 12px 16px; border-radius: 9px 12px 12px 9px;
+  background: linear-gradient(160deg, #7b4630, #55301f 55%, #46271a);
+  box-shadow: 0 2px 0 #2d170e, 0 14px 22px #0a1f1855, inset 0 1px 0 #ffffff30, inset 0 0 0 1px #2d170e;
+}
+.gb-book::before { /* page block edges peeking out below */
+  content: ''; position: absolute; left: 14px; right: 14px; bottom: 7px; height: 8px; border-radius: 0 0 4px 4px;
+  background: repeating-linear-gradient(#efe4c8 0 1px, #cdbf9b 1px 2px);
+}
+.gb-page {
+  position: relative; z-index: 1; min-width: 0; padding: 26px 26px 30px; box-sizing: border-box; overflow: auto;
+  background: #fbf5e3;
+}
+.gb-left { border-radius: 4px 0 0 4px; background: linear-gradient(to right, #fbf5e3 80%, #e9dcb9); box-shadow: inset 8px 0 14px -10px #00000030; }
+.gb-right {
+  border-radius: 0 4px 4px 0; padding: 70px 26px 30px 40px; line-height: 28px;
+  background:
+    linear-gradient(to right, transparent 28px, #e0868680 28px 29px, transparent 29px),
+    repeating-linear-gradient(to bottom, transparent 0 27px, #a9c3dd90 27px 28px),
+    linear-gradient(to left, #fbf5e3 80%, #e9dcb9);
+  background-attachment: local, local, scroll;
+  background-position: 0 14px, 0 14px, 0 0;
+}
+.gb-spine { position: absolute; z-index: 2; top: 12px; bottom: 16px; left: 50%; width: 26px; margin-left: -13px; pointer-events: none;
+  background: linear-gradient(to right, transparent, #00000026 42%, #0000004d 50%, #00000026 58%, transparent); }
+
+/* Ribbon bookmarks hanging off the top edge */
+.gb-ribbons { position: absolute; z-index: 3; top: 8px; right: 30px; display: flex; gap: 6px; }
+.gb-root .gb-ribbon {
+  position: relative; width: 58px; height: 62px; padding: 0 0 18px; border: 0; border-radius: 0; cursor: pointer;
+  display: flex; align-items: flex-end; justify-content: center; color: #fff; background: #b23f3f; font: 700 11px/1 var(--gb-hand); letter-spacing: .02em; text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 10px), 0 100%);
+  box-shadow: none; transition: transform .15s;
+}
+.gb-ribbon[data-tone="info"] { background: #3d6fa8; }
+.gb-ribbon[data-tone="friends"] { background: #4d8a5a; }
+.gb-root .gb-ribbon:hover { transform: translateY(3px); }
+.gb-root .gb-ribbon[aria-pressed="true"] { transform: translateY(10px); filter: brightness(1.12) saturate(1.1); }
+
+/* Left page */
+.gb-plate { align-self: start; margin: 0 auto 18px; width: max-content; padding: 4px 14px; border-radius: 999px; font: 700 13px/1.4 var(--gb-hand); letter-spacing: .16em; text-transform: uppercase; color: #8a6a1c; background: linear-gradient(#f6e6a8, #e2c466); box-shadow: inset 0 1px 0 #fff9, 0 1px 1px #0003; }
+.gb-left { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.gb-name { margin: 14px 0 0; font: 700 28px/1.2 var(--gb-hand); letter-spacing: -.01em; color: #2c2b4a; }
+.gb-handle { margin-top: 3px; font: 12px/1.4 var(--gb-hand); color: #8a7d9a; }
+.gb-bio { margin: 12px 0 0; max-width: 28ch; font-size: 15px; line-height: 1.55; color: #55526f; }
+.gb-bio::before { content: '“'; } .gb-bio::after { content: '”'; }
+.gb-find { margin-top: auto; padding-top: 22px; width: 100%; max-width: 250px; }
+.gb-find-label { display: block; margin-bottom: 6px; font: 700 12px/1 var(--gb-hand); letter-spacing: .1em; text-transform: uppercase; color: #9b8e78; }
+.gb-find-row { display: flex; gap: 6px; }
+.gb-root input, .gb-root textarea { font: 13px/1.4 var(--gb-hand); color: #2c2b4a; background: #fffdf4; border: 1px solid #d6c9a6; border-radius: 4px; box-shadow: inset 0 1px 3px #8b7a4a26; }
+.gb-find-row input { flex: 1; min-width: 0; padding: 6px 9px; }
+
+/* Taped-in photo */
+.gb-photo { position: relative; flex: none; width: 56px; transform: rotate(var(--tilt, 0deg)); }
+.gb-photo-large { width: 124px; }
+.gb-photo-frame { aspect-ratio: 1; padding: 5px 5px 14px; background: #fff; box-shadow: 0 2px 5px #4b3b1f40, 0 0 0 1px #00000010; }
+.gb-photo-large .gb-photo-frame { padding: 8px 8px 24px; }
+.gb-photo-frame > * { width: 100%; height: 100%; object-fit: cover; background: #e4e8d3; }
+.gb-tape { position: absolute; z-index: 1; top: -7px; left: 50%; width: 38%; height: 14px; margin-left: -19%; transform: rotate(-4deg); background: #f2d98099; border-left: 1px dashed #ffffff90; border-right: 1px dashed #ffffff90; box-shadow: 0 1px 1px #0000001a; }
+
+/* Buttons that live on paper */
+.gb-root .gb-pill { padding: 5px 13px; border: 1px solid #b59e78; border-radius: 999px; background: linear-gradient(#fcefc4, #efd78f); color: #5a4a1e; font: 600 12px/1.3 var(--gb-hand); box-shadow: 0 1px 0 #b59e78, inset 0 1px 0 #fff9; cursor: pointer; }
+.gb-root .gb-pill:hover { background: linear-gradient(#fff3cf, #f5dc9a); }
+.gb-root .gb-pill:active { transform: translateY(1px); box-shadow: none; }
+.gb-friend { margin-top: 12px; }
+.gb-root .gb-link { padding: 0; border: 0; background: none; box-shadow: none; color: #8a4a7a; font: 12px/1.6 var(--gb-hand); text-decoration: underline dotted; cursor: pointer; }
+.gb-find .gb-link { display: block; margin: 0 auto 14px; }
+
+/* Right page: entries written on ruled paper */
+.gb-sign { position: relative; margin-bottom: 14px; }
+.gb-sign textarea { display: block; width: 100%; min-height: 84px; padding: 0 70px 0 8px; box-sizing: border-box; resize: none; line-height: 28px; background: #fffdf4a0; border-color: #d6c9a6; }
+.gb-sign textarea::placeholder { color: #a39a86; font-style: italic; }
+.gb-root .gb-seal { /* a blob of red wax */
+  position: absolute; right: 8px; bottom: 6px; width: 54px; height: 54px; padding: 0; border: 0; border-radius: 52% 48% 55% 45% / 48% 55% 45% 52%; cursor: pointer;
+  color: #ffe9e0; font: 700 12px/1 var(--gb-hand); letter-spacing: .03em; text-shadow: 0 -1px 0 #5d1010;
+  background: radial-gradient(circle at 34% 28%, #e86a5a, #b02a22 55%, #8a1c17); box-shadow: 0 2px 3px #4b1a1450, inset 0 -2px 3px #6a121255, inset 0 2px 2px #ffffff40; transition: transform .12s;
+}
+.gb-root .gb-seal:hover:enabled { transform: rotate(-6deg) scale(1.05); }
+.gb-root .gb-seal:disabled { opacity: .55; cursor: default; filter: grayscale(.35); }
+.gb-entry { display: flex; gap: 14px; margin: 0 0 14px; padding-top: 6px; }
+.gb-entry .gb-photo { margin-top: 6px; }
+.gb-entry-body { min-width: 0; flex: 1; }
+.gb-root .gb-author { padding: 0; border: 0; background: none; box-shadow: none; cursor: pointer; font: 700 13px/28px var(--gb-hand); color: #8a3f6f; }
+.gb-root .gb-author:hover { text-decoration: underline; }
+.gb-entry-text { margin: 0; font-size: 16px; line-height: 28px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.gb-entry-meta { display: flex; gap: 12px; font: 11px/28px var(--gb-hand); color: #9b8e78; }
+.gb-more { margin: 8px 0 0; }
+.gb-empty { margin: 14px 0; font-style: italic; color: #9b8e78; }
+
+.gb-info .gb-field { margin: 0 0 10px; font-size: 14px; }
+.gb-label { font: 700 10px/28px var(--gb-hand); letter-spacing: .12em; text-transform: uppercase; color: #9b8e78; }
+.gb-info a { color: #3d6fa8; }
+.gb-friends { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 22px 14px; padding-top: 14px; line-height: 1.3; }
+.gb-root .gb-friend-card { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; border: 0; background: none; box-shadow: none; cursor: pointer; color: inherit; }
+.gb-root .gb-friend-card:hover .gb-photo { transform: rotate(0) scale(1.06); }
+.gb-friend-card .gb-photo { transition: transform .15s; width: 72px; }
+.gb-friend-name { margin-top: 4px; font: 700 12px/1.3 var(--gb-hand); color: #8a3f6f; }
+.gb-friend-status { font: 11px/1 var(--gb-hand); color: #9b8e78; }
+.gb-friend-status.online { color: #3f8a56; }
+
+/* Closed book: loading, signed out, errors */
+.gb-cover { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 100%; max-width: 360px; margin: 0 auto; padding: 36px 24px; box-sizing: border-box; text-align: center; border-radius: 8px 12px 12px 8px; color: #f4e2a6;
+  background: linear-gradient(160deg, #7b4630, #55301f 55%, #46271a); box-shadow: 0 14px 22px #0a1f1855, inset 0 0 0 7px #55301f, inset 0 0 0 8px #d8b45e66; }
+.gb-cover-title { font: 700 26px/1.2 var(--gb-hand); letter-spacing: .12em; text-transform: uppercase; text-shadow: 0 1px 0 #2d170e; }
+.gb-cover-note { font: 13px/1.5 var(--gb-hand); color: #e8d6a8; max-width: 24ch; }
+
+/* Narrow window: pages stack, spine becomes a seam */
+@container guestbook (max-width: 640px) {
+  .gb-root { padding: 14px 10px 18px; }
+  .gb-book { grid-template-columns: 1fr; padding: 10px; }
+  .gb-spine { display: none; }
+  .gb-left { border-radius: 4px 4px 0 0; padding: 20px 16px 22px; background: #fbf5e3; border-bottom: 2px dashed #d6c9a6; }
+  .gb-right { border-radius: 0 0 4px 4px; padding: 70px 16px 24px 34px; overflow: visible; }
+  .gb-page { overflow: visible; }
+  .gb-left { order: 1; } .gb-right { order: 3; }
+  .gb-ribbons { order: 2; position: relative; top: 0; right: 0; height: 0; justify-content: flex-end; padding-right: 14px; }
+  .gb-find { max-width: none; padding-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .gb-root * { transition: none !important; } }
