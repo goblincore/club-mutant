@@ -1,6 +1,6 @@
 {
   "name": "club-mutant",
-  "version": "0.4.0",
+  "version": "0.3.1",
   "description": "Server for Club Mutant",
   "packageManager": "pnpm@10.25.0",
   "main": ".eslintrc.js",
