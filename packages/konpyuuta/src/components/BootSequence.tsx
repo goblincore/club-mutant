@@ -8,8 +8,8 @@ import { personalizeUsername } from '../lib/userIdentity'
 const DEVIL_LOGO = `#>
 #>  _______________________________________________________
 #> /                                                       |
-#> | Time travel initiated... Loading 1995 Unix experience  |
-#> \\                                                      |
+#> | Waking the toobs... the devil says hi. be nice <3     |
+#> \\                                                       |
 #>  -------------------------------------------------------
 #>                  \\
 #>                   \\
