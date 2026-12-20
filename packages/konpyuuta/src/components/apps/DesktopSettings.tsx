@@ -35,7 +35,7 @@ export function DesktopSettings() {
     </fieldset>
     <fieldset>
       <legend>Screen</legend>
-      <label className="lx-check"><input type="checkbox" checked={crt} onChange={(e) => useSettingsStore.getState().setCrt(e.target.checked)} /> CRT look (scanlines and glow)</label>
+      <label className="lx-check"><input type="checkbox" checked={crt} onChange={(e) => useSettingsStore.getState().setCrt(e.target.checked)} /> Soft look (slight blur and glow)</label>
     </fieldset>
     <fieldset>
       <legend>Sound</legend>

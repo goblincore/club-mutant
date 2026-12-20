@@ -61,7 +61,7 @@ export function KonpyuuTADesktop({ onShutdown }: KonpyuuTADesktopProps) {
   useEffect(() => { useMessengerStore.getState().setActiveConversation(null) }, [])
 
   return <div className="cde-root liquid-signal lx-desktop" data-theme={theme} data-wallpaper={wallpaper}>
-    <div className="lx-stage" style={{ width: stage.width, height: stage.height, transform: `scale(${stage.scale})` }}>
+    <div className={`lx-stage${crt ? ' lx-soft' : ''}`} style={{ width: stage.width, height: stage.height, transform: `scale(${stage.scale})` }}>
     {!booting && <>
       <Desktop />
       <TopPanel onShutdown={onShutdown} />
@@ -77,7 +77,7 @@ export function KonpyuuTADesktop({ onShutdown }: KonpyuuTADesktopProps) {
     {booting && <BootSequence onComplete={finishBoot} />}
     <NotificationPopup />
     </div>
-    {crt && <div className="lx-crt" aria-hidden="true" style={{ ['--crt-pitch' as string]: `${Math.max(2, Math.round(1.5 * stage.scale * 2) / 2 * 2)}px` }} />}
+    {crt && <div className="lx-crt" aria-hidden="true" />}
     <AnimatedSwordCursor />
   </div>
 }
