@@ -43,7 +43,7 @@ describe('MutantTube video and playlist data', () => {
 })
 
 
-describe('TinyTubes low-view discovery', () => {
+describe('Toobs low-view discovery', () => {
   it('excludes 100+, unknown and non-finite counts while keeping true zero-view videos', () => {
     const videos = normalizeVideos([
       { id: 'AAAAAAAAAAA', viewCount: 1000000 },

@@ -2,7 +2,7 @@ import { useWindowStore } from '../stores/windowStore'
 import { useMessengerStore } from '../stores/messengerStore'
 
 export const PORTAL_APPS = [
-  { app: 'mutanttube', name: 'TinyTubes', group: 'Internet', size: { width: 980, height: 680 } },
+  { app: 'mutanttube', name: 'Toobs', group: 'Internet', size: { width: 980, height: 680 } },
   { app: 'messenger', name: 'Messenger', group: 'Internet', size: { width: 320, height: 520 } },
   { app: 'mutantbook', name: 'Guestbook', group: 'Internet', size: { width: 820, height: 600 } },
   { app: 'mutantmail', name: 'Postbox', group: 'Internet', size: { width: 860, height: 600 } },

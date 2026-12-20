@@ -9,7 +9,7 @@ import {
 import { SOCIAL_ICONS } from '../../lib/socialIcons'
 import { usePopup } from './MutantTubePopup'
 import { TubeMascot } from './TubeMascot'
-import { TinyTubesWordmark } from './TinyTubesWordmark'
+import { ToobsWordmark } from './ToobsWordmark'
 import { PixelSymbol } from './PixelSymbol'
 
 type View = 'browse' | 'playlists' | 'playlist' | 'watch'
@@ -299,8 +299,8 @@ export function MutantTube() {
     <SignalTransition selective enabled={!loading} trigger={`${view}:${browse.kind}:${browse.query || browse.category || ''}`} />
     {popup.PopupComponent}
     <header className="mt-header">
-      <button className="mt-brand" onClick={() => void loadBrowse({ ...HOME, under100: browse.under100 })} disabled={busy} aria-label="TinyTubes home">
-        <img className="mt-brand-toy" src={SOCIAL_ICONS.mutanttube} alt="" /><span><TinyTubesWordmark /></span>
+      <button className="mt-brand" onClick={() => void loadBrowse({ ...HOME, under100: browse.under100 })} disabled={busy} aria-label="Toobs home">
+        <img className="mt-brand-toy" src={SOCIAL_ICONS.mutanttube} alt="" /><span><ToobsWordmark /></span>
       </button>
       <form className="mt-search" onSubmit={(event) => {
         event.preventDefault()
@@ -347,7 +347,7 @@ export function MutantTube() {
         </> : view === 'playlists' ? <>
           <div className="mt-section-heading"><div><h1 data-signal-text>My playlists</h1></div><span className="mt-heading-star" aria-hidden="true"><PixelSymbol kind="tape" /></span></div>
           <div className="mt-actions"><button className="mt-primary" disabled={!service || busy} onClick={createPlaylist}>+ New playlist</button>{service?.importPlaylist && <button disabled={busy} onClick={importPlaylist}>↓ Import from YouTube</button>}</div>
-          {!playlists.length && <div className="mt-empty"><span className="mt-empty-icon" aria-hidden="true"><PixelSymbol kind="tape" /></span><h2>{service ? 'No playlists' : 'Playlists are unavailable'}</h2><p>{service ? 'Create a playlist or import one from YouTube.' : 'Open TinyTubes from Club Mutant to use your library.'}</p></div>}
+          {!playlists.length && <div className="mt-empty"><span className="mt-empty-icon" aria-hidden="true"><PixelSymbol kind="tape" /></span><h2>{service ? 'No playlists' : 'Playlists are unavailable'}</h2><p>{service ? 'Create a playlist or import one from YouTube.' : 'Open Toobs from Club Mutant to use your library.'}</p></div>}
           <div className="mt-playlists">{playlists.map((list) => <div className="mt-playlist-row" key={list.id}>
             <button className="mt-playlist-open" onClick={() => void openPlaylist(list.id)} disabled={busy}><span className="mt-folder"><PixelSymbol kind="tape" /></span><span><strong>{list.name}</strong><small>{list.itemsLoaded === false ? list.trackCount ?? 0 : list.items.length} videos</small></span><span className="mt-row-arrow">→</span></button>
             <button className="mt-delete" aria-label={`Delete ${list.name}`} disabled={busy} onClick={() => void mutate(async () => { if (await popup.confirm(`Delete “${list.name}” and its saved videos?`, 'Delete playlist')) { service?.removePlaylist(list.id); setStatus('Playlist deleted.') } })}>Delete</button>

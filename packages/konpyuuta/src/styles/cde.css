@@ -185,7 +185,7 @@
   outline: none;
 }
 
-/* ── TinyTubes: a small, friendly retro video library ─────────────────── */
+/* ── Toobs: a small, friendly retro video library ─────────────────── */
 .mt-root {
   --mt-ink: #494262;
   --mt-muted: #777087;
@@ -323,7 +323,7 @@
 .mt-mascot { position: relative; display: inline-grid; place-items: center; width: 148px; height: 154px; margin-bottom: 12px; }
 .mt-mascot > svg { position: relative; z-index: 1; }
 
-/* TinyTubes dialogs stay inside the app window. */
+/* Toobs dialogs stay inside the app window. */
 .mt-popup-overlay { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 16px; background: #49426255; }
 .mt-popup { width: 360px; max-width: 100%; background: var(--mt-paper); border: 1px solid #8e7cad; border-radius: 5px; box-shadow: 5px 6px 0 #49426244; }
 .mt-popup-header { padding: 10px 16px; border-bottom: 1px solid #c6b9de; background: var(--mt-lavender); border-radius: 4px 4px 0 0; }
