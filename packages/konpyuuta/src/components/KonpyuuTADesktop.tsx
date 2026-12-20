@@ -36,6 +36,7 @@ export function KonpyuuTADesktop({ onShutdown }: KonpyuuTADesktopProps) {
   const ids = Object.keys(windows)
   const theme = useSettingsStore((s) => s.theme)
   const crt = useSettingsStore((s) => s.crt)
+  const wallpaper = useSettingsStore((s) => s.wallpaper)
   const hasMessenger = Object.values(windows).some((w) => w.app === 'messenger')
 
   // One chime per newly opened window.
@@ -59,7 +60,7 @@ export function KonpyuuTADesktop({ onShutdown }: KonpyuuTADesktopProps) {
   // Land on the buddy list each visit.
   useEffect(() => { useMessengerStore.getState().setActiveConversation(null) }, [])
 
-  return <div className="cde-root liquid-signal lx-desktop" data-theme={theme}>
+  return <div className="cde-root liquid-signal lx-desktop" data-theme={theme} data-wallpaper={wallpaper}>
     <div className="lx-stage" style={{ width: stage.width, height: stage.height, transform: `scale(${stage.scale})` }}>
     {!booting && <>
       <Desktop />

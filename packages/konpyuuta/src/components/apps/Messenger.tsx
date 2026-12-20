@@ -4,7 +4,7 @@ import { useKonpyuuTA } from '../../context/KonpyuuTAContext'
 import { useMessengerStore, type Message, type Conversation } from '../../stores/messengerStore'
 import { useWindowStore } from '../../stores/windowStore'
 import { SOCIAL_ICONS } from '../../lib/socialIcons'
-import { SignalAvatar } from './SignalOrgan'
+import { BlobAvatar } from './BlobAvatar'
 import { AppWordmark } from './AnalogAccents'
 import { PixelSymbol } from './PixelSymbol'
 import type { DmMessage } from '../../types'
@@ -235,7 +235,7 @@ export function Messenger({ windowId, isOpen = true, focused: focusOverride, com
           {loading && !contacts.length && <p className="mm-list-note" role="status">Loading contacts…</p>}
           {!loading && !contacts.length && <p className="mm-list-note">{query ? 'No matching friends.' : 'No conversations. Add friends in Guestbook.'}</p>}
           {contacts.map((c, index) => <div key={c.channelId}>{compact && (index === 0 || contacts[index - 1].online !== c.online) && <h3 className="mm-buddy-group">{c.online ? 'Online' : 'Offline'}</h3>}<button className={`mm-contact${activeId === c.channelId ? ' mm-selected' : ''}`} aria-pressed={activeId === c.channelId} onClick={() => store.setActiveConversation(c.channelId)}>
-            <span className="mm-avatar" aria-hidden="true"><SignalAvatar seed={c.userId} /><i className={c.online ? 'mm-online' : ''} /></span>
+            <span className="mm-avatar" aria-hidden="true"><BlobAvatar seed={c.userId} /><i className={c.online ? 'mm-online' : ''} /></span>
             <span className="mm-contact-text"><strong>{c.displayName || c.username}</strong><span>{c.lastMessage || (c.online ? 'Online' : 'Offline')}</span></span>
             {!!c.unread && <span className="mm-unread" aria-label={`${c.unread} unread messages`}>{c.unread > 99 ? '99+' : c.unread}</span>}
           </button></div>)}
@@ -244,7 +244,7 @@ export function Messenger({ windowId, isOpen = true, focused: focusOverride, com
       </aside>
       <main className="mm-chat">
         {!active ? <div className="mm-welcome"><p>Pick a friend to say hi!</p></div> : <>
-          <header className="mm-chat-heading"><button className="mm-back" onClick={() => store.setActiveConversation(null)} aria-label="Back to conversations">←</button><span className="mm-avatar" aria-hidden="true"><SignalAvatar seed={active.userId} /></span><div><strong>{active.displayName || active.username}</strong><span><i className={active.online ? 'mm-online' : ''} />{active.online ? 'Online now' : 'Offline'}</span></div><button className="mm-refresh" onClick={() => { void loadHistory(activeId!); setRefresh((r) => r + 1) }} aria-label="Refresh conversation" title="Refresh conversation">↻</button></header>
+          <header className="mm-chat-heading"><button className="mm-back" onClick={() => store.setActiveConversation(null)} aria-label="Back to conversations">←</button><span className="mm-avatar" aria-hidden="true"><BlobAvatar seed={active.userId} /></span><div><strong>{active.displayName || active.username}</strong><span><i className={active.online ? 'mm-online' : ''} />{active.online ? 'Online now' : 'Offline'}</span></div><button className="mm-refresh" onClick={() => { void loadHistory(activeId!); setRefresh((r) => r + 1) }} aria-label="Refresh conversation" title="Refresh conversation">↻</button></header>
           <div className="mm-messages" ref={listRef} role="log" aria-label={`Messages with ${active.displayName || active.username}`} aria-live="polite" aria-relevant="additions text" onScroll={() => {
             const el = listRef.current!
             nearBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 50

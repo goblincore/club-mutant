@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useKonpyuuTA } from '../../context/KonpyuuTAContext'
-import { SignalAvatar } from './SignalOrgan'
+import { BlobAvatar } from './BlobAvatar'
 import type { UserProfile, WallPost } from '../../types'
 
 type Tab = 'wall' | 'info' | 'friends'
@@ -41,7 +41,7 @@ function Photo({ seed, src, large }: { seed: string; src?: string; large?: boole
         {src ? (
           <img src={src} alt="" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }} />
         ) : (
-          <SignalAvatar seed={seed} />
+          <BlobAvatar seed={seed} />
         )}
       </div>
     </div>

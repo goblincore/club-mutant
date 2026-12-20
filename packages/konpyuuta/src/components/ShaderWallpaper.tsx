@@ -50,7 +50,8 @@ export function ShaderWallpaper({ fragment, startTime = 40 }: { fragment: string
       const rect = surface.getBoundingClientRect()
       const scale = Math.min(window.devicePixelRatio || 1, 1, 960 / Math.max(rect.width, 1))
       surface.width = Math.max(1, Math.round(rect.width * scale)); surface.height = Math.max(1, Math.round(rect.height * scale))
-      gl.viewport(0, 0, surface.width, surface.height); resume()
+      gl.viewport(0, 0, surface.width, surface.height); // Resizing clears the canvas: repaint right now so no black frame shows.
+      cancelAnimationFrame(frame); last = 0; draw(performance.now())
     }
     const resizeObserver = new ResizeObserver(resize); resizeObserver.observe(surface)
     const intersection = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; resume() }); intersection.observe(surface)

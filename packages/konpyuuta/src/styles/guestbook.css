@@ -71,7 +71,8 @@
 .gb-photo-large { width: 124px; }
 .gb-photo-frame { aspect-ratio: 1; padding: 5px 5px 14px; background: #fff; box-shadow: 0 2px 5px #4b3b1f40, 0 0 0 1px #00000010; }
 .gb-photo-large .gb-photo-frame { padding: 8px 8px 24px; }
-.gb-photo-frame > * { width: 100%; height: 100%; object-fit: cover; background: #e4e8d3; }
+.gb-photo-frame > * { width: 100%; height: 100%; object-fit: cover; background: #fff6ec; }
+.gb-photo-frame > .blob-avatar { padding: 3px; box-sizing: border-box; overflow: visible; }
 .gb-tape { position: absolute; z-index: 1; top: -7px; left: 50%; width: 38%; height: 14px; margin-left: -19%; transform: rotate(-4deg); background: #f2d98099; border-left: 1px dashed #ffffff90; border-right: 1px dashed #ffffff90; box-shadow: 0 1px 1px #0000001a; }
 
 /* Buttons that live on paper */

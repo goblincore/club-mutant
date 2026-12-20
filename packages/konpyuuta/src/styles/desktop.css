@@ -13,6 +13,12 @@
 }
 .cde-root.lx-desktop::after { display: none; }
 
+/* Behind the stage: never black while it resizes. */
+.cde-root.lx-desktop[data-wallpaper="clouds"] { background: #9cc6f2; }
+.cde-root.lx-desktop[data-wallpaper="vortex"] { background: #04150a; }
+.cde-root.lx-desktop[data-wallpaper="liquid"] { background: #041008; }
+.cde-root.lx-desktop[data-wallpaper="blue"] { background: #26364c; }
+
 /* The stage is laid out at up to ~800x600 and scaled to fill the screen (see lib/stage.ts). */
 .lx-stage { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; }
 
