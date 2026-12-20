@@ -7,7 +7,7 @@ import { postboxErrorText } from '../../lib/postbox'
 import { usePopup } from './MutantTubePopup'
 
 const FOLDERS: MailFolder[] = ['inbox', 'sent', 'drafts', 'trash']
-const LABELS: Record<MailFolder, string> = { inbox: 'Inbox', sent: 'Sent letters', drafts: 'Drafts', trash: 'Trash' }
+const LABELS: Record<MailFolder, string> = { inbox: 'Inbox', sent: 'Sent', drafts: 'Drafts', trash: 'Trash' }
 const dateLabel = (time: number) => new Date(time).toLocaleDateString([], { month: 'short', day: 'numeric' })
 
 export function MutantMail() {
@@ -141,7 +141,7 @@ export function MutantMail() {
     {error && <div className="ml-notice ml-error" role="alert">{error}<button onClick={() => void refresh()} disabled={!canDeliver || busy}>Refresh</button></div>}
     <div className="ml-layout">
       <aside className="ml-sidebar" aria-label="Letter folders">
-        <button className="ml-compose-btn" onClick={() => startDraft()} disabled={busy}><PixelSymbol kind="send" /> Write a letter</button>
+        <button className="ml-compose-btn" onClick={() => startDraft()} disabled={busy}><PixelSymbol kind="send" /><span>New letter</span></button>
         <nav className="ml-folders">{FOLDERS.map((folder) => {
           const count = messages.filter((m) => m.folder === folder && (folder !== 'inbox' || !m.read)).length
           return <button key={folder} className={`ml-folder${store.currentFolder === folder ? ' active' : ''}`} aria-current={store.currentFolder === folder ? 'page' : undefined} disabled={busy} onClick={() => { store.setCurrentFolder(folder); setError(''); setStatus('') }}><span className="ml-folder-label">{LABELS[folder]}</span>{count > 0 && <span className="ml-folder-count" aria-label={`${count} ${folder === 'inbox' ? 'unread letters' : 'letters'}`}>{count}</span>}</button>

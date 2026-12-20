@@ -20,17 +20,18 @@
 
 /* Folders */
 .cde-root.liquid-signal .lx-window[data-app="mutantmail"] .ml-root .ml-sidebar { background: transparent; border: 0; padding: 10px 12px; }
-.cde-root.liquid-signal .lx-window[data-app="mutantmail"] .ml-root .ml-compose-btn { gap: 7px; margin-bottom: 14px; padding: 11px 12px; border: 0; border-radius: 999px; background: linear-gradient(#ffa08f, var(--ml-coral)); color: #fff; font: 800 13px var(--ml-font); box-shadow: 0 3px 0 #e0674f; transition: transform .1s; }
+.cde-root.liquid-signal .lx-window[data-app="mutantmail"] .ml-root .ml-compose-btn { gap: 8px; margin-bottom: 14px; padding: 10px 14px; white-space: nowrap; min-width: 0; border: 0; border-radius: 999px; background: linear-gradient(#ffa08f, var(--ml-coral)); color: #fff; font: 800 13px var(--ml-font); box-shadow: 0 3px 0 #e0674f; transition: transform .1s; }
 .cde-root.liquid-signal .lx-window[data-app="mutantmail"] .ml-root .ml-compose-btn:hover:enabled { background: linear-gradient(#ffaf9f, #ff9686); color: #fff; transform: translateY(-1px); }
 .cde-root.liquid-signal .lx-window[data-app="mutantmail"] .ml-root .ml-compose-btn:active:enabled { transform: translateY(2px); box-shadow: 0 1px 0 #e0674f; }
-.cde-root.liquid-signal .lx-window[data-app="mutantmail"] .ml-root .ml-compose-btn svg { filter: brightness(0) invert(1); }
+.cde-root.liquid-signal .lx-window[data-app="mutantmail"] .ml-root .ml-compose-btn svg { flex: none; width: 16px; height: 16px; filter: brightness(0) invert(1); }
+.cde-root.liquid-signal .lx-window[data-app="mutantmail"] .ml-root .ml-compose-btn span { overflow: hidden; text-overflow: ellipsis; }
 .cde-root.liquid-signal .lx-window[data-app="mutantmail"] .ml-root .ml-folders { gap: 6px; }
 .cde-root.liquid-signal .lx-window[data-app="mutantmail"] .ml-root .ml-folder { gap: 9px; justify-content: flex-start; padding: 9px 12px; border: 2px solid transparent; border-radius: 999px; background: #ffffffa6; color: var(--ml-ink); font: 700 13px var(--ml-font); box-shadow: 0 2px 0 #f4e3d4; }
 .cde-root.liquid-signal .lx-window[data-app="mutantmail"] .ml-root .ml-folder::before { content: ''; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--dot, #8ccdf5); }
 .cde-root.liquid-signal .lx-window[data-app="mutantmail"] .ml-root .ml-folder:nth-child(2)::before { --dot: #8fe0ae; } .cde-root.liquid-signal .lx-window[data-app="mutantmail"] .ml-root .ml-folder:nth-child(3)::before { --dot: #ffd56b; } .cde-root.liquid-signal .lx-window[data-app="mutantmail"] .ml-root .ml-folder:nth-child(4)::before { --dot: #c9bcff; }
 .cde-root.liquid-signal .lx-window[data-app="mutantmail"] .ml-root .ml-folder:hover:enabled { background: #fff; border-color: #ffd9c4; }
 .cde-root.liquid-signal .lx-window[data-app="mutantmail"] .ml-root .ml-folder.active { background: #fff; border-color: var(--ml-coral); box-shadow: 0 2px 0 #f4c9b8; }
-.cde-root.liquid-signal .lx-window[data-app="mutantmail"] .ml-root .ml-folder-label { flex: 1; text-align: left; }
+.cde-root.liquid-signal .lx-window[data-app="mutantmail"] .ml-root .ml-folder-label { flex: 1; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cde-root.liquid-signal .lx-window[data-app="mutantmail"] .ml-root .ml-folder-count { min-width: 22px; padding: 2px 7px; border-radius: 999px; background: linear-gradient(#ff9cc7, #ff7eb6); color: #fff; font: 800 11px var(--ml-font); box-shadow: 0 2px 0 #e0629b; }
 
 /* Letter list: each letter is a little envelope with a stamp */
