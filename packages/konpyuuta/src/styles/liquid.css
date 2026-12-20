@@ -61,7 +61,7 @@
 .cde-root.liquid-signal .mt-root .mt-brand { gap: 11px; background: transparent; border: 0; border-radius: 0; padding: 0; box-shadow: none; }
 .cde-root.liquid-signal .mt-root .mt-brand > span { display: flex; flex-direction: column; gap: 8px; }
 .cde-root.liquid-signal .mt-root .mt-brand .app-wordmark { font-size: 34px; }
-.cde-root.liquid-signal .mt-root .mt-brand .tt-wordmark { width: 168px; max-width: 100%; line-height: 1; }
+.cde-root.liquid-signal .mt-root .mt-brand .tt-wordmark { width: 150px; max-width: 100%; line-height: 1; }
 .cde-root.liquid-signal .tt-wordmark-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .cde-root.liquid-signal .mt-root .tt-wordmark > svg { display: block; width: 100%; height: auto; margin: 0; fill: none; stroke: none; opacity: 1; filter: drop-shadow(0 0 8px #a5f45330); }
 .cde-root.liquid-signal .mt-root .mt-brand:hover:enabled { background: transparent; }
