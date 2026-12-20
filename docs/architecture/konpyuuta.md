@@ -8,7 +8,7 @@ The main client imports only `client-3d/src/ui/konpyuuta/KonpyuuTALauncher.tsx`,
 
 `KonpyuuTAShell.tsx` injects the reactive account username plus playlist, social, messenger, and mail services through `KonpyuuTAProvider`, then renders `KonpyuuTADesktop`. The production build runs `tools/check-konpyuuta-bundle.mjs` against Vite's manifest to ensure desktop JS, CSS, and visual assets stay outside the main entry's static import graph. Shared host dependencies (React, networking, auth, playlists) remain shared.
 
-`KonpyuuTADesktop` renders a traditional floating-window desktop. The ASCII devil boot sequence plays on entry; Skip, Enter, or Escape advances. The **top panel** holds the Applications menu (Internet: TinyTubes, Messenger, Guestbook, Postbox; Help: Help, Guides; Log out returns to the club), the window list for the current workspace, a friends-online button that opens Messenger, the sound toggle, and the clock. The **bottom panel** holds Show Desktop and a four-workspace switcher. The desktop shows an icon per app (click selects, double-click or Enter opens). Windows have flat titlebars with minimize, maximize, and close, can be dragged and resized from any edge, and maximize on titlebar double-click; below 650px wide they fill the space between the panels.
+`KonpyuuTADesktop` renders a traditional floating-window desktop. The ASCII devil boot sequence plays on entry; Skip, Enter, or Escape advances. The **top bar** holds the Applications menu (Internet: TinyTubes, Messenger, Guestbook, Postbox; System: Settings; Help: Help, Guides; Log out returns to the club), the window list for the current workspace, a friends-online button that opens Messenger, the sound toggle, and the clock. The **front panel** (bottom, after CDE) holds Show Desktop, a launcher with a running light per app, and four workspaces named One to Four. Settings (`apps/DesktopSettings.tsx`) chooses the wallpaper and toggles interface sounds; both persist in `settingsStore`. The desktop shows an icon per app (click selects, double-click or Enter opens). Windows have flat titlebars with minimize, maximize, and close, can be dragged and resized from any edge, and maximize on titlebar double-click; below 650px wide they fill the space between the panels.
 
 `lib/portalApps.ts` owns the six app IDs, labels, menu groups, and default sizes. `openPortalApp` keeps one window per app: it opens it, or restores and raises the existing one (switching workspace if needed). Launching Messenger returns it to the buddy list; drafts live in `messengerStore`. `windowStore` owns window geometry, z-order, focus handoff on close/minimize, workspaces, and Show Desktop. Windows that are minimized or on another workspace stay mounted but hidden, so TinyTubes playback continues. Messenger is a narrow compact window; while no Messenger window exists, a hidden instance keeps receiving messages and presence. Read acknowledgment requires its window to be visible and active and the browser to be visible/focused.
 
@@ -20,7 +20,9 @@ The main client imports only `client-3d/src/ui/konpyuuta/KonpyuuTALauncher.tsx`,
 | `packages/konpyuuta/src/components/KonpyuuTADesktop.tsx` | Desktop composition and boot |
 | `packages/konpyuuta/src/components/AppRouter.tsx` | Social apps, Help, and Guides routing |
 | `packages/konpyuuta/src/components/TopPanel.tsx` | Applications menu, window list, friends, sound, clock |
-| `packages/konpyuuta/src/components/BottomPanel.tsx` | Show Desktop and workspace switcher |
+| `packages/konpyuuta/src/components/BottomPanel.tsx` | Front panel: launchers, Show Desktop, workspaces |
+| `packages/konpyuuta/src/components/Wallpaper.tsx` | Animated liquid wallpaper shader |
+| `packages/konpyuuta/src/components/apps/DesktopSettings.tsx` | Wallpaper and sound settings |
 | `packages/konpyuuta/src/components/Desktop.tsx` | Wallpaper and launcher icons |
 | `packages/konpyuuta/src/components/Window.tsx` | Titlebar, drag, resize, maximize, minimize |
 | `packages/konpyuuta/src/stores/windowStore.ts` | Windows, focus, workspaces, Show Desktop |
@@ -41,7 +43,7 @@ Package exports point at TypeScript source; Vite compiles it with the client. Ru
 
 `konpyuutaStaticPlugin` in `client-3d/vite.config.ts` serves `packages/konpyuuta/public/` in development and copies its contents to the production output. Legacy assets remain available under `/icons/` and `/backdrops/`, but the portal does not request utility icons or XPM backdrops. Social app icons are imported through `lib/socialIcons.ts` so Vite includes their assets in the bundle and supplies the URLs consistently. The portal and social app headers use these shared URLs; retired utility icons are excluded from the runtime import graph.
 
-The development-only `/__social-toy-review.html?app=mutanttube` entry mounts the real `KonpyuuTAShell` and opens the requested app (`mutanttube`, `messenger`, `mutantbook`, `mutantmail`, `help`, or `guides`). `?app=home` shows the bare desktop. `&capture=1` hides the development banner. Search/import responses come from `VITE_YOUTUBE_SERVICE_URL` or the local YouTube service on port 8081 (run `go run .` from `services/youtube-api`). It does not substitute sample results or bypass authentication; Messenger, Guestbook, and delivery use the current signed-in session. Vite’s production entry remains `index.html`.
+The development-only `/__social-toy-review.html?app=mutanttube` entry mounts the real `KonpyuuTAShell` and opens the requested app (`mutanttube`, `messenger`, `mutantbook`, `mutantmail`, `help`, or `guides`). `?app=home` shows the bare desktop; `?app=settings` opens Settings. `&capture=1` hides the development banner. Search/import responses come from `VITE_YOUTUBE_SERVICE_URL` or the local YouTube service on port 8081 (run `go run .` from `services/youtube-api`). It does not substitute sample results or bypass authentication; Messenger, Guestbook, and delivery use the current signed-in session. Vite’s production entry remains `index.html`.
 
 ## TinyTubes
 
@@ -158,7 +160,7 @@ ffmpeg -framerate 12 -i /tmp/club-mutant-gothic-sword/review/%03d.png -plays 0 -
 
 ### Desktop shell
 
-The shell is a flat, light-chromed desktop (`styles/desktop.css`, `--lx-*` variables) over a plain blue wallpaper gradient. App interiors keep their dark liquid skins from `liquid.css`, `appSkins.css`, and `buddy.css`, scoped by the window's `data-app` attribute. The interface-sound toggle is persisted in `settingsStore`.
+The shell blends CDE structure with the liquid look: thick beveled window frames, square beveled buttons, monospace small-caps chrome and a front panel, in glossy green glass (`styles/desktop.css`, `--lx-*` variables). The sword cursor is kept. Wallpaper is a setting: **Liquid signal** (default) is `Wallpaper.tsx`, a small WebGL shader that ripples the liquid image, holds still under reduced motion, and falls back to the static CSS image without WebGL; **Plain blue** is a flat gradient. App interiors keep their dark liquid skins from `liquid.css`, `appSkins.css`, and `buddy.css`, scoped by the window's `data-app` attribute.
 
 ### UI copy
 

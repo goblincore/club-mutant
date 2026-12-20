@@ -1,14 +1,16 @@
 import { create } from 'zustand'
 import type { WindowState } from '../types'
 
-export const PANEL_HEIGHT = 28
+// Heights of the top bar and the bottom front panel; windows live between them.
+export const PANEL_TOP = 28
+export const PANEL_BOTTOM = 60
 export const WORKSPACE_COUNT = 4
 
 // The area windows may occupy: the viewport between the top and bottom panels.
 function workArea() {
   const width = typeof window === 'undefined' ? 1280 : window.innerWidth
   const height = typeof window === 'undefined' ? 800 : window.innerHeight
-  return { width, height: height - PANEL_HEIGHT * 2 }
+  return { width, height: height - PANEL_TOP - PANEL_BOTTOM }
 }
 
 const topWindow = (windows: WindowState[]) => windows.sort((a, b) => b.zIndex - a.zIndex)[0]
@@ -56,7 +58,7 @@ export const useWindowStore = create<WindowStoreState>((set, get) => ({
       title: opts.title ?? app,
       position: opts.position ?? {
         x: Math.max(8, Math.min(48 + cascade * 28, area.width - size.width - 8)),
-        y: PANEL_HEIGHT + Math.max(8, Math.min(24 + cascade * 28, area.height - size.height - 8)),
+        y: PANEL_TOP + Math.max(8, Math.min(24 + cascade * 28, area.height - size.height - 8)),
       },
       size,
       zIndex: nextZIndex,

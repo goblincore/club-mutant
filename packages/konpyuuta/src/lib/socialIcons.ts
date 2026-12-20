@@ -27,5 +27,5 @@ import guides from '../../public/icons/apps/guides.png?url'
 import guidesLoop from '../../public/icons/apps/guides.webp?url'
 
 // Help and Guides are packaged from the same Blender material/lighting setup.
-export const PORTAL_ICONS = { ...SOCIAL_ICONS, help, guides }
-export const PORTAL_ICON_LOOPS = { ...SOCIAL_ICON_LOOPS, help: helpLoop, guides: guidesLoop }
+export const PORTAL_ICONS = { ...SOCIAL_ICONS, help, guides, settings }
+export const PORTAL_ICON_LOOPS = { ...SOCIAL_ICON_LOOPS, help: helpLoop, guides: guidesLoop, settings: settingsLoop }

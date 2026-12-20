@@ -3,6 +3,7 @@ import { MutantBook } from './apps/MutantBook'
 import { MutantMail } from './apps/MutantMail'
 import { Messenger } from './apps/Messenger'
 import { PortalGuide } from './apps/PortalGuide'
+import { DesktopSettings } from './apps/DesktopSettings'
 
 interface AppRouterProps {
   windowId?: string
@@ -19,6 +20,7 @@ export function AppRouter({ app, windowId, visible = true, active = true }: AppR
     case 'mutantbook': return <MutantBook />
     case 'mutantmail': return <MutantMail />
     case 'messenger': return <Messenger windowId={windowId} isOpen={visible} focused={active} compact />
+    case 'settings': return <DesktopSettings />
     case 'help': return <PortalGuide />
     case 'guides': return <PortalGuide guides />
     default: return null

@@ -2,7 +2,7 @@ import { useCallback, type ReactNode } from 'react'
 import { useWindow } from '../hooks/useWindow'
 import { useDrag } from '../hooks/useDrag'
 import { useResize, type ResizeEdge } from '../hooks/useResize'
-import { useWindowStore, PANEL_HEIGHT } from '../stores/windowStore'
+import { useWindowStore, PANEL_TOP, PANEL_BOTTOM } from '../stores/windowStore'
 import { PORTAL_ICONS } from '../lib/socialIcons'
 import { AudioManager } from '../lib/audioManager'
 
@@ -23,7 +23,7 @@ export function Window({ id, children }: WindowProps) {
       if (!current || current.maximized) return
       move({
         x: Math.min(window.innerWidth - GRAB, Math.max(GRAB - current.size.width, current.position.x + dx)),
-        y: Math.min(window.innerHeight - PANEL_HEIGHT - 24, Math.max(PANEL_HEIGHT, current.position.y + dy)),
+        y: Math.min(window.innerHeight - PANEL_BOTTOM - 24, Math.max(PANEL_TOP, current.position.y + dy)),
       })
     }, [id, move]),
     onStart: focus,
@@ -34,7 +34,7 @@ export function Window({ id, children }: WindowProps) {
     minHeight: 180,
     onResize: ({ position, size }) => {
       const store = useWindowStore.getState()
-      store.moveWindow(id, { x: position.x, y: Math.max(PANEL_HEIGHT, position.y) })
+      store.moveWindow(id, { x: position.x, y: Math.max(PANEL_TOP, position.y) })
       store.resizeWindow(id, size)
     },
   })
