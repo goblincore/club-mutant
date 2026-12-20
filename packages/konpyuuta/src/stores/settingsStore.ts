@@ -57,7 +57,7 @@ export const useSettingsStore = create<SettingsStoreState>()(
       cursorStyle: 'default',
       fontPreset: '__default__',
       wallpaper: 'vortex',
-      theme: 'dark',
+      theme: 'light',
 
       setPalette: (palette) => set({ palette }),
       setFontFamily: (family) => set({ fontFamily: family }),
