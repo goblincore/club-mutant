@@ -1,63 +1,52 @@
 import '../styles/liquid.css'
-import '../styles/portal.css'
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import '../styles/desktop.css'
+import { useCallback, useEffect, useState } from 'react'
 import { useWindowStore } from '../stores/windowStore'
-import { PORTAL_APPS } from '../lib/portalApps'
-import { TopBar } from './TopBar'
-import { PortalHome } from './PortalHome'
-import { PortalWallpaper } from './PortalWallpaper'
-import { PortalAppFrame } from './PortalAppFrame'
+import { useMessengerStore } from '../stores/messengerStore'
+import { Desktop } from './Desktop'
+import { TopPanel } from './TopPanel'
+import { BottomPanel } from './BottomPanel'
+import { Window } from './Window'
 import { NotificationPopup } from './NotificationPopup'
 import { AppRouter } from './AppRouter'
+import { Messenger } from './apps/Messenger'
 import { AnimatedSwordCursor } from './AnimatedSwordCursor'
 import { AudioManager } from '../lib/audioManager'
 import { BootSequence } from './BootSequence'
-import { PortalMessenger } from './PortalMessenger'
-import { usePortalStore } from '../stores/portalStore'
-import { useMessengerStore } from '../stores/messengerStore'
 
 interface KonpyuuTADesktopProps { onShutdown: () => void }
 
-// The boot is theatrical; the home remains a simple social portal.
 export function KonpyuuTADesktop({ onShutdown }: KonpyuuTADesktopProps) {
   const [booting, setBooting] = useState(true)
   const finishBoot = useCallback(() => setBooting(false), [])
-  const [wide, setWide] = useState(() => window.matchMedia('(min-width: 980px)').matches)
-  const messengerOpen = usePortalStore((s) => s.messengerOpen)
-  const messengerFocused = usePortalStore((s) => s.messengerFocused)
-  const [buddyWidth, setBuddyWidth] = useState(300)
-  const windows = useWindowStore((state) => state.windows)
-  const activeId = useWindowStore((state) => state.activeWindowId)
-  const active = activeId ? windows[activeId] : null
-  const app = active && active.app !== 'messenger' && PORTAL_APPS.find((entry) => entry.app === active.app)
-  const showMessenger = !booting && messengerOpen && (wide || !app || messengerFocused)
-  const lastApp = useRef<string | null>(null)
-  useEffect(() => {
-    if (app) { lastApp.current = app.app; AudioManager.windowOpen() }
-  }, [activeId, app])
-  useEffect(() => {
-    const query = window.matchMedia('(min-width: 980px)')
-    const update = () => setWide(query.matches)
-    query.addEventListener('change', update)
-    return () => query.removeEventListener('change', update)
-  }, [])
-  useEffect(() => {
-    // Default to the buddy list on each visit, without stealing keyboard focus.
-    usePortalStore.setState({ messengerOpen: true, messengerFocused: false })
-    useMessengerStore.getState().setActiveConversation(null)
-  }, [])
+  const windows = useWindowStore((s) => s.windows)
+  const ids = Object.keys(windows)
+  const hasMessenger = Object.values(windows).some((w) => w.app === 'messenger')
 
-  return <div style={{ '--buddy-width': `${buddyWidth}px` } as CSSProperties} className={`cde-root liquid-signal portal-shell${showMessenger ? ' portal-with-buddy' : ''}`} onPointerDownCapture={(event) => {
-    if (!(event.target as HTMLElement).closest('.portal-buddy')) usePortalStore.getState().focusMessenger(false)
-  }} onFocusCapture={(event) => {
-    if (!(event.target as HTMLElement).closest('.portal-buddy')) usePortalStore.getState().focusMessenger(false)
-  }}>
-    {!booting && <><PortalWallpaper animate={!app} />
-    <TopBar onShutdown={onShutdown} />
-    {app && active ? <PortalAppFrame key={active.id} id={active.id} app={app.app} title={app.name}>
-      <AppRouter windowId={active.id} app={app.app} props={active.props} />
-    </PortalAppFrame> : <PortalHome returnTo={lastApp.current} />}</>}
-    <PortalMessenger visible={showMessenger} onWidthChange={setBuddyWidth} />
+  // One chime per newly opened window.
+  const [known] = useState(() => new Set<string>())
+  useEffect(() => {
+    let fresh = false
+    ids.forEach((id) => { if (!known.has(id)) { known.add(id); fresh = true } })
+    if (fresh && !booting) AudioManager.windowOpen()
+  }, [ids.join(','), booting])
+
+  // Land on the buddy list each visit.
+  useEffect(() => { useMessengerStore.getState().setActiveConversation(null) }, [])
+
+  return <div className="cde-root liquid-signal lx-desktop">
+    {!booting && <>
+      <Desktop />
+      <TopPanel onShutdown={onShutdown} />
+      {Object.values(windows).map((win) => (
+        <Window key={win.id} id={win.id}>
+          {({ visible, active }) => <AppRouter windowId={win.id} app={win.app} props={win.props} visible={visible} active={active} />}
+        </Window>
+      ))}
+      <BottomPanel />
+      {/* Messenger keeps receiving messages and presence while its window is closed. */}
+      {!hasMessenger && <Messenger isOpen={false} focused={false} compact />}
+    </>}
     {booting && <BootSequence onComplete={finishBoot} />}
     <NotificationPopup />
     <AnimatedSwordCursor />

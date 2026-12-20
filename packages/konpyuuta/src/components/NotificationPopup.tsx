@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useDesktopStore } from '../stores/desktopStore'
 import { useWindowStore } from '../stores/windowStore'
 import type { NotificationItem } from '../types'
-import { usePortalStore } from '../stores/portalStore'
+import { openPortalApp, portalApp, type PortalAppId } from '../lib/portalApps'
 
 interface NotificationToastProps {
   notification: NotificationItem
@@ -18,11 +18,8 @@ function NotificationToast({ notification }: NotificationToastProps) {
   }, [notification.id, dismiss])
 
   const handleClick = () => {
-    if (notification.app === 'messenger') {
-      usePortalStore.getState().openMessenger()
-    } else if (notification.app) {
-      openWindow(notification.app, { props: notification.appProps })
-    }
+    if (notification.app && portalApp(notification.app)) openPortalApp(notification.app as PortalAppId)
+    else if (notification.app) openWindow(notification.app, { props: notification.appProps })
     dismiss(notification.id)
   }
 

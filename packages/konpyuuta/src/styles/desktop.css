@@ -1,0 +1,147 @@
+/* Traditional desktop shell: top panel, bottom panel, icons, floating windows.
+   App interiors keep their own skins (liquid.css, appSkins.css, buddy.css). */
+.cde-root.lx-desktop {
+  --lx-panel-h: 28px;
+  --lx-panel: #2f3437; --lx-panel-text: #e6e9ea; --lx-panel-hover: #444b4f; --lx-panel-line: #1d2123;
+  --lx-accent: #5294e2; --lx-accent-text: #fff;
+  --lx-chrome: #e8e8e7; --lx-chrome-dim: #d6d6d4; --lx-chrome-text: #2e3436; --lx-chrome-muted: #7c8286; --lx-chrome-line: #a9aaa8;
+  font: 12px/1.4 'Cantarell','Noto Sans','DejaVu Sans',Arial,sans-serif;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  background: #26313d; border-radius: 0;
+}
+.cde-root.lx-desktop::after { display: none; }
+
+/* ── Desktop ── */
+.lx-desktop-surface {
+  position: absolute; inset: 0; padding: calc(var(--lx-panel-h) + 12px) 12px calc(var(--lx-panel-h) + 12px);
+  background: radial-gradient(ellipse at 30% 20%, #4f6d8f 0%, transparent 60%), linear-gradient(160deg, #35506d, #1f2a36 70%);
+}
+.lx-icons { display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; gap: 6px; height: 100%; }
+.cde-root .lx-icon {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; width: 88px; padding: 6px 4px;
+  background: transparent; border: 1px solid transparent; border-radius: 4px; color: #fff; cursor: default;
+  font: inherit; user-select: none;
+}
+.lx-icon picture, .lx-icon img { display: block; width: 52px; height: 52px; object-fit: contain; filter: drop-shadow(0 2px 3px #0008); pointer-events: none; }
+.lx-icon span { max-width: 100%; padding: 1px 4px; border-radius: 3px; text-shadow: 0 1px 2px #000c; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cde-root .lx-icon:hover { background: #ffffff1c; }
+.cde-root .lx-icon[aria-pressed="true"] { background: #5294e26b; border-color: #5294e2b0; }
+.cde-root .lx-icon[aria-pressed="true"] span { background: var(--lx-accent); text-shadow: none; }
+.cde-root .lx-icon:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+/* ── Panels ── */
+.lx-panel {
+  position: absolute; left: 0; right: 0; height: var(--lx-panel-h); z-index: 9000; box-sizing: border-box;
+  display: flex; align-items: center; gap: 4px; padding: 0 4px;
+  background: var(--lx-panel); color: var(--lx-panel-text);
+}
+.lx-top { top: 0; border-bottom: 1px solid var(--lx-panel-line); }
+.lx-bottom { bottom: 0; border-top: 1px solid var(--lx-panel-line); }
+.cde-root .lx-panel button {
+  display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border: 0; border-radius: 3px;
+  background: transparent; color: inherit; font: inherit; cursor: default; outline: none;
+}
+.cde-root .lx-panel button:hover { background: var(--lx-panel-hover); }
+.cde-root .lx-panel button:active { background: #1d2123; }
+.cde-root .lx-panel button:focus-visible { box-shadow: 0 0 0 2px var(--lx-accent) inset; }
+.lx-panel svg { width: 15px; height: 15px; flex: none; }
+
+.lx-menu-root { position: relative; }
+.cde-root .lx-panel .lx-apps-btn { font-weight: 600; }
+.cde-root .lx-panel .lx-apps-btn[aria-expanded="true"] { background: var(--lx-accent); color: var(--lx-accent-text); }
+.lx-menu {
+  position: absolute; top: calc(var(--lx-panel-h) - 3px); left: 0; min-width: 230px; padding: 4px 0;
+  background: var(--lx-chrome); color: var(--lx-chrome-text); border: 1px solid #00000066; border-radius: 0 0 5px 5px;
+  box-shadow: 0 8px 22px #0007;
+}
+.lx-menu-heading { padding: 6px 12px 2px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--lx-chrome-muted); }
+.cde-root .lx-panel .lx-menu-item {
+  display: flex; width: 100%; height: 28px; padding: 0 12px; gap: 9px; border-radius: 0; text-align: left; color: var(--lx-chrome-text);
+}
+.cde-root .lx-panel .lx-menu-item:hover, .cde-root .lx-panel .lx-menu-item:focus-visible { background: var(--lx-accent); color: var(--lx-accent-text); box-shadow: none; }
+.lx-menu-item img { width: 20px; height: 20px; object-fit: contain; }
+.lx-menu-sep { height: 1px; margin: 4px 0; background: var(--lx-chrome-line); opacity: .6; }
+
+.lx-tasks { flex: 1; min-width: 0; display: flex; gap: 3px; padding: 0 4px; overflow: hidden; }
+.cde-root .lx-panel .lx-task { flex: 0 1 170px; min-width: 34px; justify-content: flex-start; background: #ffffff0f; border: 1px solid #ffffff12; }
+.lx-task img { width: 16px; height: 16px; object-fit: contain; flex: none; }
+.lx-task span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cde-root .lx-panel .lx-task[data-active] { background: #ffffff2b; border-color: #ffffff40; }
+.cde-root .lx-panel .lx-task[data-minimized] { opacity: .65; font-style: italic; }
+
+.lx-tray { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.lx-friends i { width: 7px; height: 7px; border-radius: 50%; background: #7d868a; }
+.lx-friends[data-online="true"] i { background: #8ae234; }
+.lx-friends span { opacity: .75; }
+.lx-clock { padding: 0 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.lx-spaces { display: flex; gap: 2px; margin-left: 4px; }
+.cde-root .lx-panel .lx-space { position: relative; width: 30px; justify-content: center; padding: 0; border: 1px solid #ffffff1a; }
+.cde-root .lx-panel .lx-space[aria-pressed="true"] { background: var(--lx-accent); color: var(--lx-accent-text); border-color: transparent; }
+.lx-space i { position: absolute; right: 3px; bottom: 3px; width: 4px; height: 4px; border-radius: 50%; background: transparent; }
+.lx-space i[data-occupied] { background: currentColor; opacity: .8; }
+
+/* ── Windows ── */
+.lx-window {
+  position: absolute; display: flex; flex-direction: column; box-sizing: border-box; min-width: 280px; min-height: 180px;
+  max-width: 100%; max-height: calc(100% - var(--lx-panel-h) * 2);
+  background: var(--lx-chrome); border: 1px solid #00000080; border-radius: 6px 6px 3px 3px;
+  box-shadow: 0 6px 22px #0006, 0 0 0 1px #ffffff40 inset;
+}
+.lx-window[hidden] { display: none; }
+.lx-window-active { box-shadow: 0 10px 34px #0009, 0 0 0 1px #ffffff55 inset; }
+.lx-window-maximized { inset: var(--lx-panel-h) 0 var(--lx-panel-h) 0; max-width: none; max-height: none; border-radius: 0; border-left: 0; border-right: 0; }
+.lx-titlebar {
+  display: flex; align-items: center; gap: 7px; flex: 0 0 30px; padding: 0 5px 0 9px; border-radius: 5px 5px 0 0;
+  background: linear-gradient(#e0e0de, #cdcdcb); color: var(--lx-chrome-muted); border-bottom: 1px solid #00000030;
+  user-select: none; touch-action: none;
+}
+.lx-window-active .lx-titlebar { background: linear-gradient(#f2f2f0, #dcdcda); color: var(--lx-chrome-text); }
+.lx-window-maximized .lx-titlebar { border-radius: 0; }
+.lx-titlebar-icon { width: 16px; height: 16px; object-fit: contain; }
+.lx-titlebar-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; text-align: center; padding-right: 74px; }
+.lx-titlebar-buttons { display: flex; gap: 4px; margin-left: -70px; position: relative; z-index: 1; }
+.cde-root .lx-wbtn {
+  position: relative; width: 20px; height: 20px; padding: 0; border: 1px solid #0000003a; border-radius: 50%;
+  background: linear-gradient(#fafaf9, #cfcfcd); color: #3a4044; box-shadow: none; cursor: default;
+}
+.cde-root .lx-wbtn:hover { background: linear-gradient(#fff, #dedddb); }
+.cde-root .lx-wbtn-close:hover { background: #e0533f; border-color: #a63a2a; color: #fff; }
+.cde-root .lx-wbtn:active { background: #bdbdbb; }
+.cde-root .lx-wbtn:focus-visible { outline: 2px solid var(--lx-accent); outline-offset: 1px; }
+.lx-wbtn::before, .lx-wbtn::after { content: ""; position: absolute; inset: 0; margin: auto; }
+.lx-wbtn-min::before { width: 8px; height: 2px; background: currentColor; transform: translateY(3px); }
+.lx-wbtn-max::before { width: 7px; height: 7px; border: 1.5px solid currentColor; box-sizing: border-box; }
+.lx-wbtn-close::before, .lx-wbtn-close::after { width: 9px; height: 1.6px; background: currentColor; }
+.lx-wbtn-close::before { transform: rotate(45deg); } .lx-wbtn-close::after { transform: rotate(-45deg); }
+.lx-window-body { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; background: #091109; border-radius: 0 0 2px 2px; user-select: text; }
+.lx-window-body > * { flex: 1; min-height: 0; }
+
+.lx-resize { position: absolute; z-index: 3; touch-action: none; }
+.lx-resize-n, .lx-resize-s { left: 8px; right: 8px; height: 6px; cursor: ns-resize; }
+.lx-resize-e, .lx-resize-w { top: 8px; bottom: 8px; width: 6px; cursor: ew-resize; }
+.lx-resize-n { top: -3px; } .lx-resize-s { bottom: -3px; } .lx-resize-e { right: -3px; } .lx-resize-w { left: -3px; }
+.lx-resize-ne, .lx-resize-nw, .lx-resize-se, .lx-resize-sw { width: 12px; height: 12px; }
+.lx-resize-ne { top: -3px; right: -3px; cursor: nesw-resize; } .lx-resize-sw { bottom: -3px; left: -3px; cursor: nesw-resize; }
+.lx-resize-nw { top: -3px; left: -3px; cursor: nwse-resize; } .lx-resize-se { bottom: -3px; right: -3px; cursor: nwse-resize; }
+
+/* Help and Guides */
+.lx-reading { overflow: auto; padding: clamp(20px, 5vw, 56px); color: #c9d8b5; font: 14px/1.7 Arial, sans-serif; background: radial-gradient(ellipse at top right, #a4df7120, transparent 65%), #091109; }
+.lx-reading > img { width: 80px; height: 80px; object-fit: contain; }
+.lx-reading h1 { font: clamp(24px, 4vw, 36px) Georgia, serif; color: #e5f7d0; font-weight: normal; margin: 12px 0 20px; }
+.lx-reading dl { max-width: 650px; }
+.lx-reading dt { color: #e0f5c6; margin-top: 20px; }
+.lx-reading dd { margin: 3px 0 0; color: #9eb68a; }
+
+/* Notifications sit above the bottom panel. */
+.lx-desktop .cde-notifications-container { bottom: calc(var(--lx-panel-h) + 12px); right: 12px; }
+.lx-desktop .cde-notification { border: 1px solid #00000066; border-radius: 6px; background: var(--lx-chrome); color: var(--lx-chrome-text); box-shadow: 0 6px 20px #0006; font-family: inherit; }
+
+/* Small screens: windows fill the space between the panels. */
+@media (max-width: 650px) {
+  .lx-window { inset: var(--lx-panel-h) 0 var(--lx-panel-h) 0 !important; width: auto !important; height: auto !important; max-width: none; max-height: none; border-radius: 0; }
+  .lx-resize { display: none; }
+  .cde-root .lx-panel .lx-task { flex-basis: 34px; } .lx-task span, .lx-clock { display: none; }
+  .lx-friends { font-size: 0; gap: 0; } .lx-friends span { font-size: 11px; margin-left: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .lx-icon picture { animation: none; } }

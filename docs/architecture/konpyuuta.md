@@ -1,6 +1,6 @@
 # KonpyuuTA — In-World Social Portal
 
-KonpyuuTA v2 is a React package consumed directly by `client-3d`. Its NEETscape home and social apps run in the same React tree as the game. There is no package build step, app iframe bridge, or postMessage API. Embedded YouTube video still uses an iframe inside TinyTubes.
+KonpyuuTA v2 is a React package consumed directly by `client-3d`. Its desktop and social apps run in the same React tree as the game. There is no package build step, app iframe bridge, or postMessage API. Embedded YouTube video still uses an iframe inside TinyTubes.
 
 ## Integration
 
@@ -8,24 +8,26 @@ The main client imports only `client-3d/src/ui/konpyuuta/KonpyuuTALauncher.tsx`,
 
 `KonpyuuTAShell.tsx` injects the reactive account username plus playlist, social, messenger, and mail services through `KonpyuuTAProvider`, then renders `KonpyuuTADesktop`. The production build runs `tools/check-konpyuuta-bundle.mjs` against Vite's manifest to ensure desktop JS, CSS, and visual assets stay outside the main entry's static import graph. Shared host dependencies (React, networking, auth, playlists) remain shared.
 
-`KonpyuuTADesktop` now renders NEETscape as the full-screen home, with six floating shortcuts and the liquid wallpaper. The ASCII devil boot sequence plays on entry; Skip, Enter, or Escape advances to home, and reduced motion skips it automatically. The upper bar exposes power, friends online, interface sound, and time. Apps use a resizable reading surface with a Home control; Messenger is an independent narrow buddy-list companion, open by default. There is no taskbar, workspace switcher, browser address bar, desktop utility launcher, or draggable window chrome.
+`KonpyuuTADesktop` renders a traditional floating-window desktop. The ASCII devil boot sequence plays on entry; Skip, Enter, or Escape advances. The **top panel** holds the Applications menu (Internet: TinyTubes, Messenger, Guestbook, Postbox; Help: Help, Guides; Log out returns to the club), the window list for the current workspace, a friends-online button that opens Messenger, the sound toggle, and the clock. The **bottom panel** holds Show Desktop and a four-workspace switcher. The desktop shows an icon per app (click selects, double-click or Enter opens). Windows have flat titlebars with minimize, maximize, and close, can be dragged and resized from any edge, and maximize on titlebar double-click; below 650px wide they fill the space between the panels.
 
-`lib/portalApps.ts` owns the six app IDs and labels. `openPortalApp` reuses an existing app identity in `windowStore`; `showHome` clears the active identity without deleting it. The active reading-surface app unmounts on returning home, stopping embedded playback and its view subscriptions. Messenger remains mounted while hidden or closed to receive messages and presence; Messenger drafts/history and Postbox drafts live in their stores. `windowStore` retains its older position/workspace APIs for compatibility with existing consumers, but the portal does not render those controls. `portalStore` owns companion visibility/focus independently of the main app identity. Opening Messenger returns to the buddy list without replacing the active app or discarding a draft. Read acknowledgment requires the companion to be visible and focused and the browser to be visible/focused. At widths below 980px, a main app hides the companion until the Friends control opens it as an overlay.
+`lib/portalApps.ts` owns the six app IDs, labels, menu groups, and default sizes. `openPortalApp` keeps one window per app: it opens it, or restores and raises the existing one (switching workspace if needed). Launching Messenger returns it to the buddy list; drafts live in `messengerStore`. `windowStore` owns window geometry, z-order, focus handoff on close/minimize, workspaces, and Show Desktop. Windows that are minimized or on another workspace stay mounted but hidden, so TinyTubes playback continues. Messenger is a narrow compact window; while no Messenger window exists, a hidden instance keeps receiving messages and presence. Read acknowledgment requires its window to be visible and active and the browser to be visible/focused.
 
 | File | Responsibility |
 | --- | --- |
 | `packages/konpyuuta/src/types.ts` | App and injected service contracts |
 | `client-3d/src/ui/konpyuuta/KonpyuuTALauncher.tsx` | First-use lazy loading and loading/error recovery |
 | `packages/konpyuuta/src/context/KonpyuuTAContext.tsx` | Provider and service access |
-| `packages/konpyuuta/src/components/KonpyuuTADesktop.tsx` | Portal composition and active app |
+| `packages/konpyuuta/src/components/KonpyuuTADesktop.tsx` | Desktop composition and boot |
 | `packages/konpyuuta/src/components/AppRouter.tsx` | Social apps, Help, and Guides routing |
-| `packages/konpyuuta/src/components/PortalHome.tsx` | Floating shortcuts and return focus |
-| `packages/konpyuuta/src/components/PortalAppFrame.tsx` | One app surface with Home navigation |
-| `packages/konpyuuta/src/components/PortalWallpaper.tsx` | Animated wallpaper texture refraction |
-| `packages/konpyuuta/src/stores/windowStore.ts` | App identities and active app; legacy window APIs |
-| `packages/konpyuuta/src/stores/desktopStore.ts` | Notifications; legacy desktop settings |
-| `packages/konpyuuta/src/lib/xpmParser.ts` | Legacy XPM wallpaper helper (not in the portal) |
-| `packages/konpyuuta/src/styles/cde.css` | Root, top bar, notifications, and social app layouts |
+| `packages/konpyuuta/src/components/TopPanel.tsx` | Applications menu, window list, friends, sound, clock |
+| `packages/konpyuuta/src/components/BottomPanel.tsx` | Show Desktop and workspace switcher |
+| `packages/konpyuuta/src/components/Desktop.tsx` | Wallpaper and launcher icons |
+| `packages/konpyuuta/src/components/Window.tsx` | Titlebar, drag, resize, maximize, minimize |
+| `packages/konpyuuta/src/stores/windowStore.ts` | Windows, focus, workspaces, Show Desktop |
+| `packages/konpyuuta/src/stores/desktopStore.ts` | Notifications |
+| `packages/konpyuuta/src/lib/xpmParser.ts` | Legacy XPM wallpaper helper (not used by the desktop) |
+| `packages/konpyuuta/src/styles/desktop.css` | Panels, icons, windows, shell theme |
+| `packages/konpyuuta/src/styles/cde.css` | Root, notifications, and social app layouts |
 
 ## Account identity
 
@@ -39,7 +41,7 @@ Package exports point at TypeScript source; Vite compiles it with the client. Ru
 
 `konpyuutaStaticPlugin` in `client-3d/vite.config.ts` serves `packages/konpyuuta/public/` in development and copies its contents to the production output. Legacy assets remain available under `/icons/` and `/backdrops/`, but the portal does not request utility icons or XPM backdrops. Social app icons are imported through `lib/socialIcons.ts` so Vite includes their assets in the bundle and supplies the URLs consistently. The portal and social app headers use these shared URLs; retired utility icons are excluded from the runtime import graph.
 
-The development-only `/__social-toy-review.html?app=mutanttube` entry mounts the real `KonpyuuTAShell` and opens the requested app (`mutanttube`, `messenger`, `mutantbook`, `mutantmail`, `help`, or `guides`). `?app=home` opens the floating home; `?app=netscape` remains a home alias. `&capture=1` hides the development banner. Search/import responses come from `VITE_YOUTUBE_SERVICE_URL` or the local YouTube service on port 8081 (run `go run .` from `services/youtube-api`). It does not substitute sample results or bypass authentication; Messenger, Guestbook, and delivery use the current signed-in session. Vite’s production entry remains `index.html`.
+The development-only `/__social-toy-review.html?app=mutanttube` entry mounts the real `KonpyuuTAShell` and opens the requested app (`mutanttube`, `messenger`, `mutantbook`, `mutantmail`, `help`, or `guides`). `?app=home` shows the bare desktop. `&capture=1` hides the development banner. Search/import responses come from `VITE_YOUTUBE_SERVICE_URL` or the local YouTube service on port 8081 (run `go run .` from `services/youtube-api`). It does not substitute sample results or bypass authentication; Messenger, Guestbook, and delivery use the current signed-in session. Vite’s production entry remains `index.html`.
 
 ## TinyTubes
 
@@ -113,7 +115,7 @@ Verification: `pnpm --filter club-mutant-3d test` covers Postbox storage and tra
 ## Adding an app
 
 1. Add a React component in `packages/konpyuuta/src/components/apps/`.
-2. Register its ID in `AppRouter.tsx`, `lib/portalApps.ts`, and the portal icon maps in `lib/socialIcons.ts`.
+2. Register its ID in `AppRouter.tsx`, `lib/portalApps.ts`, and the icon maps in `lib/socialIcons.ts`.
 3. Define new service contracts in `src/types.ts` before using host data.
 4. Inject host implementations from `KonpyuuTAShell.tsx` and access them with `useKonpyuuTA`.
 5. Scope CSS to the app root and verify wide and narrow app surfaces.
@@ -154,15 +156,9 @@ The optimization command above packages the runtime sword loop. For an enlarged 
 ffmpeg -framerate 12 -i /tmp/club-mutant-gothic-sword/review/%03d.png -plays 0 -f apng artifacts/liquid-social/sword-spin.png
 ```
 
-### NEETscape home and screen treatment
+### Desktop shell
 
-`PortalHome.tsx` fills the screen with six floating, named shortcuts: TinyTubes, Messenger, Guestbook, Postbox, Help, and Guides. Their drift pauses when any shortcut is hovered or keyboard focused; the target gains a soft light halo. Home returns keyboard focus to the last shortcut. Reduced motion disables drift and uses static icon posters. Help explains the current controls; Guides is a minimal placeholder pending the user's manually drafted tutorial structure. Directory and Field guide are not exposed.
-
-`PortalWallpaper.tsx` refracts the approved liquid wallpaper using a small WebGL texture shader, with slow UV ripples and mild barrel distortion toward the edges. There is no ray-marched 3D blob or external graphics library. The shader caps its buffer at 1200px wide / 1x device scale and draws at up to 24fps on home. It holds a static frame while an app is open or reduced motion is enabled, suspends when hidden or outside the viewport, and releases resources/listeners on unmount. CSS uses the same WebP wallpaper as the fallback when WebGL is unavailable or its context is lost. The canvas preserves its drawing buffer for in-world capture.
-
-`styles/portal.css` adds a pointer-transparent CRT scanline/phosphor overlay, vignette, and rounded screen edge across home and apps. Fisheye refraction affects the wallpaper; text and click targets remain clear and aligned. Legacy panel, window, utility, and browser styling is removed from the runtime stylesheets. `styles/boot.css` supplies the restored terminal sequence. `PanelResizeHandle.tsx` provides pointer capture and keyboard resizing (arrows, Shift for larger steps) for every reading surface and the buddy panel. Sizes are bounded by the viewport; the main app reserves the companion’s actual width on wide screens. `PortalAppFrame` passes a typed app identity to `styles/appSkins.css`: TinyTubes uses a glossy bubble TV, Postbox a rounded letter terminal with a lid slot, Guestbook a lilac clamshell with a narrow spine, and Help/Guides translucent reference pads. The shells use CSS gradients and borders, adding no runtime 3D or image assets. Inner reading surfaces remain undistorted; main windows have a 340×380px minimum where the viewport permits it.
-
-`TopBar.tsx` keeps power (return to Club Mutant), interface-sound toggle, and time. Sound is persisted in `settingsStore`; `AudioManager` respects it before creating/playing tones and mutes already-playing notes when switched off. This control does not change game music or embedded video volume.
+The shell is a flat, light-chromed desktop (`styles/desktop.css`, `--lx-*` variables) over a plain blue wallpaper gradient. App interiors keep their dark liquid skins from `liquid.css`, `appSkins.css`, and `buddy.css`, scoped by the window's `data-app` attribute. The interface-sound toggle is persisted in `settingsStore`.
 
 ### UI copy
 
