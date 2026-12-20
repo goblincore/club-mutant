@@ -23,6 +23,7 @@ interface SettingsStoreState {
   fontPreset: string
   wallpaper: Wallpaper
   theme: Theme
+  crt: boolean
 
   setPalette: (palette: Palette) => void
   setFontFamily: (family: string) => void
@@ -32,6 +33,7 @@ interface SettingsStoreState {
   setFontPreset: (key: string) => void
   setWallpaper: (wallpaper: Wallpaper) => void
   setTheme: (theme: Theme) => void
+  setCrt: (crt: boolean) => void
 }
 
 // Default palette derived from the first entry in cde_palettes.json ("Africa").
@@ -58,6 +60,7 @@ export const useSettingsStore = create<SettingsStoreState>()(
       fontPreset: '__default__',
       wallpaper: 'clouds',
       theme: 'light',
+      crt: true,
 
       setPalette: (palette) => set({ palette }),
       setFontFamily: (family) => set({ fontFamily: family }),
@@ -67,6 +70,7 @@ export const useSettingsStore = create<SettingsStoreState>()(
       setFontPreset: (key) => set({ fontPreset: key }),
       setWallpaper: (wallpaper) => set({ wallpaper }),
       setTheme: (theme) => set({ theme }),
+      setCrt: (crt) => set({ crt }),
     }),
     {
       name: 'konpyuuta-settings',

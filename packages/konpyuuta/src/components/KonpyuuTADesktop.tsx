@@ -32,6 +32,7 @@ export function KonpyuuTADesktop({ onShutdown }: KonpyuuTADesktopProps) {
   const windows = useWindowStore((s) => s.windows)
   const ids = Object.keys(windows)
   const theme = useSettingsStore((s) => s.theme)
+  const crt = useSettingsStore((s) => s.crt)
   const hasMessenger = Object.values(windows).some((w) => w.app === 'messenger')
 
   // One chime per newly opened window.
@@ -62,6 +63,7 @@ export function KonpyuuTADesktop({ onShutdown }: KonpyuuTADesktopProps) {
     {booting && <BootSequence onComplete={finishBoot} />}
     <NotificationPopup />
     </div>
+    {crt && <div className="lx-crt" aria-hidden="true" style={{ ['--crt-pitch' as string]: `${Math.max(2, Math.round(1.5 * stage.scale * 2) / 2 * 2)}px` }} />}
     <AnimatedSwordCursor />
   </div>
 }

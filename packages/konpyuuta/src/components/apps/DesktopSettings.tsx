@@ -14,6 +14,7 @@ export function DesktopSettings() {
   const wallpaper = useSettingsStore((s) => s.wallpaper)
   const theme = useSettingsStore((s) => s.theme)
   const soundEnabled = useSettingsStore((s) => s.soundEnabled)
+  const crt = useSettingsStore((s) => s.crt)
   return <div className="lx-settings">
     <fieldset>
       <legend>Appearance</legend>
@@ -31,6 +32,10 @@ export function DesktopSettings() {
             <strong>{name}</strong><small>{note}</small>
           </button>)}
       </div>
+    </fieldset>
+    <fieldset>
+      <legend>Screen</legend>
+      <label className="lx-check"><input type="checkbox" checked={crt} onChange={(e) => useSettingsStore.getState().setCrt(e.target.checked)} /> CRT look (scanlines and glow)</label>
     </fieldset>
     <fieldset>
       <legend>Sound</legend>

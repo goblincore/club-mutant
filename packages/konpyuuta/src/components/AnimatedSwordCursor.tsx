@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import swordLoop from '../assets/cursors/sword.webp?url'
 import swordStill from '../assets/cursors/sword.png?url'
 import swordLink from '../assets/cursors/sword-link.png?url'
+import { getStage } from '../lib/stage'
 
 /** A prerendered sprite; the blade tip stays at the actual pointer coordinate. */
 export function AnimatedSwordCursor() {
@@ -35,7 +36,10 @@ export function AnimatedSwordCursor() {
       if (!ourHiddenCursor && !cursor.includes(normalUrl) && !cursor.includes(linkUrl)) { hide(); return }
       // Native text, disabled, drag, resize, and iframe states are excluded by
       // their computed cursor. Pointer capture/pressed buttons also stay native.
-      image.style.transform = `translate3d(${point.x - 6}px, ${point.y - 6}px, 0)`
+      // Sized with the desktop; the blade tip (6px in from the corner at 1x) stays on the pointer.
+      const { scale } = getStage()
+      image.style.width = image.style.height = `${48 * scale}px`
+      image.style.transform = `translate3d(${point.x - 6 * scale}px, ${point.y - 6 * scale}px, 0)`
       image.style.display = 'block'
       image.dataset.link = cursor.includes(linkUrl) || (!!target.closest('button,a[href],[role="button"]') && ourHiddenCursor) ? 'true' : 'false'
       root.setAttribute('data-sword-cursor', 'animated')

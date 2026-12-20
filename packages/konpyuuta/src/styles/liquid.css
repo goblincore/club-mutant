@@ -203,8 +203,8 @@
 .cde-root.liquid-signal :is(.mt-root,.mm-root,.mb-root,.ml-root) button:disabled,
 .cde-root.liquid-signal :is(input:disabled,textarea:disabled,select:disabled,[aria-disabled="true"]) { cursor: not-allowed; }
 .cde-root.liquid-signal[data-sword-cursor="animated"] { --signal-cursor: none; --signal-link-cursor: none; }
-.sword-cursor-sprite { position: fixed; top: 0; left: 0; width: 48px; height: 48px; display: none; z-index: 2147483647; pointer-events: none; user-select: none; contain: layout style; }
-.sword-cursor-sprite[data-link="true"] { filter: drop-shadow(0 0 2px #d69b5155); }
+.sword-cursor-sprite { filter: blur(.3px) drop-shadow(0 0 2px #d8ffa6aa) drop-shadow(0 0 7px #b6ff6270); position: fixed; top: 0; left: 0; width: 48px; height: 48px; display: none; z-index: 2147483647; pointer-events: none; user-select: none; contain: layout style; }
+.sword-cursor-sprite[data-link="true"] { filter: blur(.3px) drop-shadow(0 0 2px #ffd9a0cc) drop-shadow(0 0 8px #ffb25c80); }
 @media (prefers-reduced-motion: reduce) {
   .sword-cursor-sprite { display: none !important; }
 }
