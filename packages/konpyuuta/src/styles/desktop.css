@@ -6,7 +6,8 @@
   --lx-frame: #2b4528; --lx-frame-dim: #1d2f1c;
   --lx-hi: #8fb56a; --lx-lo: #060d06; --lx-line: #0a160a;
   --lx-glass: linear-gradient(#35592f 0%, #24401f 49%, #162a14 50%, #0f1f0f 100%);
-  font: 11px/1.4 'Courier New', 'DejaVu Sans Mono', monospace; letter-spacing: .02em;
+  --lx-font: system-ui, -apple-system, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif;
+  font: 12px/1.4 var(--lx-font); letter-spacing: .02em;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   background: #050d07; color: var(--lx-ink);
 }
@@ -57,7 +58,7 @@
 .lx-menu-heading { padding: 6px 8px 2px; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: var(--lx-ink-dim); }
 .cde-root .lx-panel .lx-menu-item {
   display: flex; width: 100%; height: 28px; padding: 0 8px; gap: 9px; border: 1px solid transparent; border-radius: 2px;
-  background: none; box-shadow: none; text-align: left; font-family: Arial, sans-serif; font-size: 12px; letter-spacing: 0;
+  background: none; box-shadow: none; text-align: left; font-size: 12px; letter-spacing: 0;
 }
 .cde-root .lx-panel .lx-menu-item:hover, .cde-root .lx-panel .lx-menu-item:focus-visible {
   background: linear-gradient(#b8ff69, #7cc43e); color: #0c1a08; border-color: #315b1c; outline: none; box-shadow: inset 0 1px 0 #f1ffd4;
@@ -149,7 +150,7 @@
 .lx-resize-nw { top: -3px; left: -3px; cursor: nwse-resize; } .lx-resize-se { bottom: -3px; right: -3px; cursor: nwse-resize; }
 
 /* Help and Guides */
-.lx-reading { overflow: auto; padding: clamp(20px, 5vw, 56px); color: #c9d8b5; font: 14px/1.7 Arial, sans-serif; background: radial-gradient(ellipse at top right, #a4df7120, transparent 65%), #091109; }
+.lx-reading { overflow: auto; padding: clamp(20px, 5vw, 56px); color: #c9d8b5; font-size: 14px; line-height: 1.7; background: radial-gradient(ellipse at top right, #a4df7120, transparent 65%), #091109; }
 .lx-reading > img { width: 80px; height: 80px; object-fit: contain; }
 .lx-reading h1 { font: clamp(24px, 4vw, 36px) Georgia, serif; color: #e5f7d0; font-weight: normal; margin: 12px 0 20px; }
 .lx-reading dl { max-width: 650px; }
@@ -179,9 +180,9 @@
 .lx-icons { position: relative; z-index: 1; }
 
 /* Settings */
-.lx-settings { display: flex; flex-direction: column; gap: 14px; padding: 16px; overflow: auto; color: var(--lx-ink); background: #0b150c; font: 12px/1.5 Arial, sans-serif; letter-spacing: 0; }
+.lx-settings { display: flex; flex-direction: column; gap: 14px; padding: 16px; overflow: auto; color: var(--lx-ink); background: #0b150c; font-size: 12px; line-height: 1.5; letter-spacing: 0; }
 .lx-settings fieldset { margin: 0; padding: 10px 14px 14px; border: 1px solid #5a804360; border-radius: 3px; }
-.lx-settings legend { padding: 0 6px; font: 10px 'Courier New', monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--lx-ink-dim); }
+.lx-settings legend { padding: 0 6px; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--lx-ink-dim); }
 .lx-wallpapers { display: flex; flex-wrap: wrap; gap: 12px; }
 .cde-root .lx-settings .lx-wallpaper-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 170px; padding: 8px; border: 1px solid #5a804380; border-radius: 3px; background: #101c11; color: var(--lx-ink); font: inherit; text-align: left; cursor: inherit; box-shadow: none; }
 .cde-root .lx-settings .lx-wallpaper-choice:hover { background: #172a18; }
@@ -193,3 +194,9 @@
 .lx-wallpaper-choice small { color: var(--lx-ink-dim); }
 .lx-check { display: flex; align-items: center; gap: 8px; }
 .cde-root .lx-settings input[type="checkbox"] { width: 14px; height: 14px; accent-color: #8ed251; }
+
+/* One typeface across the whole system. Logos/wordmarks, the boot screen's ASCII art
+   and preformatted text keep their own faces. Sizes and weights stay with each app. */
+.cde-root.lx-desktop :is(*):not(.app-wordmark, .app-wordmark *, .tt-wordmark, .tt-wordmark *, svg, svg *, pre, code, .cde-boot-screen, .cde-boot-screen *) {
+  font-family: var(--lx-font) !important;
+}
