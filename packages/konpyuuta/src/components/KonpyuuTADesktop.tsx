@@ -2,7 +2,9 @@ import '../styles/liquid.css'
 import '../styles/desktop.css'
 import '../styles/guestbook.css'
 import '../styles/buddy.css'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useKonpyuuTA } from '../context/KonpyuuTAContext'
+import { openPortalApp } from '../lib/portalApps'
 import { useWindowStore } from '../stores/windowStore'
 import { useMessengerStore } from '../stores/messengerStore'
 import { useSettingsStore } from '../stores/settingsStore'
@@ -43,6 +45,16 @@ export function KonpyuuTADesktop({ onShutdown }: KonpyuuTADesktopProps) {
     ids.forEach((id) => { if (!known.has(id)) { known.add(id); fresh = true } })
     if (fresh && !booting) AudioManager.windowOpen()
   }, [ids.join(','), booting])
+
+  // Signed-in visitors get their buddy list straight away, docked on the right, once per visit.
+  const { userId, socialService } = useKonpyuuTA()
+  const signedIn = !!(userId || socialService?.getCurrentUserId())
+  const greeted = useRef(false)
+  useEffect(() => {
+    if (booting || !signedIn || greeted.current) return
+    greeted.current = true
+    if (!Object.values(useWindowStore.getState().windows).some((w) => w.app === 'messenger')) openPortalApp('messenger')
+  }, [booting, signedIn])
 
   // Land on the buddy list each visit.
   useEffect(() => { useMessengerStore.getState().setActiveConversation(null) }, [])
