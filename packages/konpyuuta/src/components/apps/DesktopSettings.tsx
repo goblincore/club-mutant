@@ -6,6 +6,7 @@ const THEMES: { id: Theme; name: string }[] = [{ id: 'dark', name: 'Dark' }, { i
 const WALLPAPERS: { id: Wallpaper; name: string; note: string }[] = [
   { id: 'liquid', name: 'Liquid signal', note: 'Animated green glass' },
   { id: 'vortex', name: 'Green vortex', note: 'Swirling galaxy' },
+  { id: 'clouds', name: 'Fluffy clouds', note: 'A calm, light sky' },
   { id: 'blue', name: 'Plain blue', note: 'Quiet and flat' },
 ]
 

@@ -12,7 +12,7 @@ interface Palette {
 }
 
 export type Theme = 'dark' | 'light'
-export type Wallpaper = 'liquid' | 'vortex' | 'blue'
+export type Wallpaper = 'liquid' | 'vortex' | 'clouds' | 'blue'
 
 interface SettingsStoreState {
   palette: Palette

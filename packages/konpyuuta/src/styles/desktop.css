@@ -177,6 +177,9 @@
 
 /* Wallpaper: the shader canvas sits over a static image, which stays if WebGL is unavailable. */
 .lx-desktop-surface[data-wallpaper="vortex"] { background: radial-gradient(circle at 50% 50%, #c8ff8a 0%, #4fbf2a 7%, transparent 32%), conic-gradient(from 20deg at 50% 50%, #031208, #0f5a1c, #031208 25%, #1b7a2a, #031208 52%, #0f5a1c, #031208 78%, #1b7a2a, #031208); }
+.lx-desktop-surface[data-wallpaper="clouds"] { background: radial-gradient(ellipse 30% 14% at 22% 70%, #fffffff0, transparent), radial-gradient(ellipse 38% 16% at 70% 58%, #ffffffe0, transparent), radial-gradient(ellipse 28% 12% at 45% 86%, #ffffffe8, transparent), linear-gradient(#5fa4ee, #c6e2fb); }
+.lx-desktop-surface[data-wallpaper="clouds"] .lx-icon { color: #14305a; }
+.lx-desktop-surface[data-wallpaper="clouds"] .lx-icon span { text-shadow: 0 0 4px #fffffff0, 0 0 10px #ffffffc0; font-weight: 600; }
 .lx-desktop-surface[data-wallpaper="blue"] { background: radial-gradient(ellipse at 30% 20%, #4f6d8f 0%, transparent 60%), linear-gradient(160deg, #35506d, #1f2a36 70%); }
 .lx-wallpaper { position: absolute; inset: 0; z-index: 0; }
 .lx-wallpaper canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; }
@@ -193,6 +196,7 @@
 .cde-root .lx-settings .lx-wallpaper-choice:focus-visible { outline: 1px dotted var(--lx-acid); outline-offset: 2px; }
 .lx-wallpaper-preview { width: 100%; height: 74px; margin-bottom: 6px; border: 1px solid #000; border-radius: 2px; background: #041008 center/cover no-repeat; }
 .lx-wallpaper-preview[data-wallpaper="vortex"] { background: radial-gradient(circle at 50% 50%, #c8ff8a 0%, #4fbf2a 7%, transparent 32%), conic-gradient(from 20deg at 50% 50%, #031208, #0f5a1c, #031208 25%, #1b7a2a, #031208 52%, #0f5a1c, #031208 78%, #1b7a2a, #031208); }
+.lx-wallpaper-preview[data-wallpaper="clouds"] { background: radial-gradient(ellipse 30% 14% at 22% 70%, #fffffff0, transparent), radial-gradient(ellipse 38% 16% at 70% 58%, #ffffffe0, transparent), radial-gradient(ellipse 28% 12% at 45% 86%, #ffffffe8, transparent), linear-gradient(#5fa4ee, #c6e2fb); }
 .lx-wallpaper-preview[data-wallpaper="blue"] { background: radial-gradient(ellipse at 30% 20%, #4f6d8f 0%, transparent 60%), linear-gradient(160deg, #35506d, #1f2a36 70%); }
 .lx-wallpaper-choice small { color: var(--lx-ink-dim); }
 .lx-check { display: flex; align-items: center; gap: 8px; }
