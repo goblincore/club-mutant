@@ -8,7 +8,7 @@ if (import.meta.env.DEV) {
   usePanelStore.setState({ osActive: true })
   const params = new URLSearchParams(window.location.search)
   const requested = params.get('app')
-  const choices = { help: 'Help', guides: 'Guides', mutanttube: 'Toobs', mutantbook: 'Guestbook', messenger: 'Messenger', mutantmail: 'Postbox', settings: 'Settings' }
+  const choices = { mutanttube: 'Toobs', mutantbook: 'Guestbook', messenger: 'Messenger', mutantmail: 'Postbox', settings: 'Settings' }
   const app = requested && requested in choices ? requested as keyof typeof choices : 'mutanttube'
   // ?app=home shows the bare desktop; otherwise open the requested app.
   if (requested !== 'home' && requested !== 'netscape') openPortalApp(app)

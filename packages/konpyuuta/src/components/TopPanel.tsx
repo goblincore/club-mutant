@@ -16,7 +16,7 @@ function useClock() {
   return time
 }
 
-const GROUPS = ['Internet', 'System', 'Help'] as const
+const GROUPS = ['Internet', 'System'] as const
 
 function ApplicationsMenu({ onShutdown }: { onShutdown: () => void }) {
   const [open, setOpen] = useState(false)
