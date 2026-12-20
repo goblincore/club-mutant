@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { corruptSignal } from '../../lib/mojibake'
+import { getStage } from '../../lib/stage'
 
 type Fragment = { text: string; x: number; y: number; width: number; height: number; font: string; lineHeight: string; letterSpacing: string; color: string; align: string }
 
@@ -25,6 +26,8 @@ export function SignalTransition({ trigger, selective = false, enabled = true }:
     }
     const start = requestAnimationFrame(() => {
       const box = scope.getBoundingClientRect()
+      // Screen rects are scaled by the stage; the overlay is laid out in unscaled stage units.
+      const { scale } = getStage()
       const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT)
       const next: Fragment[] = []
       let node: Node | null
@@ -38,7 +41,7 @@ export function SignalTransition({ trigger, selective = false, enabled = true }:
         const range = document.createRange(); range.selectNodeContents(node)
         const rect = range.getBoundingClientRect()
         if (rect.width <= 2 || rect.height <= 2 || rect.bottom < box.top || rect.top > box.bottom || rect.right < box.left || rect.left > box.right) continue
-        next.push({ text, x: rect.left - box.left, y: rect.top - box.top, width: rect.width, height: rect.height, font: style.font, lineHeight: style.lineHeight, letterSpacing: style.letterSpacing, color: style.color, align: style.textAlign })
+        next.push({ text, x: (rect.left - box.left) / scale, y: (rect.top - box.top) / scale, width: rect.width / scale, height: rect.height / scale, font: style.font, lineHeight: style.lineHeight, letterSpacing: style.letterSpacing, color: style.color, align: style.textAlign })
       }
       if (!next.length) return
       setFrame(0); setFragments(next)
