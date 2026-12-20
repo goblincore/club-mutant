@@ -1,6 +1,7 @@
 import '../styles/liquid.css'
 import '../styles/desktop.css'
 import '../styles/guestbook.css'
+import '../styles/buddy.css'
 import { useCallback, useEffect, useState } from 'react'
 import { useWindowStore } from '../stores/windowStore'
 import { useMessengerStore } from '../stores/messengerStore'

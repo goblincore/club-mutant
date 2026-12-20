@@ -222,14 +222,14 @@ export function Messenger({ windowId, isOpen = true, focused: focusOverride, com
   // Keep subscriptions alive when closed, but don't render/consume visual arrivals
   // or mark a hidden conversation read. The system bar still receives presence.
   if (!isOpen) return null
-  if (!ownerId || !social || !service) return <div className="mm-root mm-sign-in">{!compact && <AppWordmark label="Messenger" />}<p>Sign in to send messages.</p></div>
+  if (!ownerId || !social || !service) return <div className="mm-root mm-sign-in">{!compact && <AppWordmark label="Messenger" />}<p>Sign in to chat with your friends!</p></div>
 
   return <div className={`mm-root${active ? ' mm-has-chat' : ''}`}>
     <header className="mm-toolbar">{!compact && <><img src={SOCIAL_ICONS.messenger} alt="" /><div><AppWordmark label="Messenger" /></div></>}<span className={`mm-connection${connected ? ' mm-connected' : ''}`}><i />{connected ? 'Connected' : 'Disconnected'}{!connected && <button onClick={() => service.connect()}>Reconnect</button>}</span></header>
     {error && <div className="mm-notice" role="alert">{error}<button onClick={() => setRefresh((r) => r + 1)}>Retry</button></div>}
     <div className="mm-layout">
       <aside className="mm-contacts" aria-label="Conversations">
-        <div className="mm-contacts-heading"><strong lang="ja" title="Contacts">連絡先</strong><span>{onlineCount} online</span></div>
+        <div className="mm-contacts-heading"><strong>Friends ♡</strong><span>{onlineCount} online</span></div>
         <label className="mm-search"><span className="mm-sr-only">Find a friend</span><input type="search" placeholder="Find a friend…" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
         <div className="mm-contact-list">
           {loading && !contacts.length && <p className="mm-list-note" role="status">Loading contacts…</p>}
@@ -243,7 +243,7 @@ export function Messenger({ windowId, isOpen = true, focused: focusOverride, com
         <footer className="mm-self"><i />Signed in as <strong>{social.getCurrentUsername() || 'you'}</strong></footer>
       </aside>
       <main className="mm-chat">
-        {!active ? <div className="mm-welcome"><p>Select a conversation.</p></div> : <>
+        {!active ? <div className="mm-welcome"><p>Pick a friend to say hi!</p></div> : <>
           <header className="mm-chat-heading"><button className="mm-back" onClick={() => store.setActiveConversation(null)} aria-label="Back to conversations">←</button><span className="mm-avatar" aria-hidden="true"><SignalAvatar seed={active.userId} /></span><div><strong>{active.displayName || active.username}</strong><span><i className={active.online ? 'mm-online' : ''} />{active.online ? 'Online now' : 'Offline'}</span></div><button className="mm-refresh" onClick={() => { void loadHistory(activeId!); setRefresh((r) => r + 1) }} aria-label="Refresh conversation" title="Refresh conversation">↻</button></header>
           <div className="mm-messages" ref={listRef} role="log" aria-label={`Messages with ${active.displayName || active.username}`} aria-live="polite" aria-relevant="additions text" onScroll={() => {
             const el = listRef.current!
