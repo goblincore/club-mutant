@@ -3,6 +3,7 @@ import { PORTAL_APPS } from '../lib/portalApps'
 import { useSettingsStore } from '../stores/settingsStore'
 import { DesktopIcon } from './DesktopIcon'
 import { Wallpaper } from './Wallpaper'
+import { VortexWallpaper } from './VortexWallpaper'
 
 // Wallpaper plus the launcher icons. Clicking empty desktop clears the selection.
 export function Desktop() {
@@ -11,6 +12,7 @@ export function Desktop() {
   return (
     <div className="lx-desktop-surface" data-wallpaper={wallpaper} onPointerDown={() => setSelected(null)}>
       {wallpaper === 'liquid' && <Wallpaper />}
+      {wallpaper === 'vortex' && <VortexWallpaper />}
       <div className="lx-icons">
         {PORTAL_APPS.map(({ app, name }) => (
           <DesktopIcon key={app} app={app} label={name} selected={selected === app} onSelect={() => setSelected(app)} />

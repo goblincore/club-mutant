@@ -22,6 +22,7 @@ The main client imports only `client-3d/src/ui/konpyuuta/KonpyuuTALauncher.tsx`,
 | `packages/konpyuuta/src/components/TopPanel.tsx` | Applications menu, window list, friends, sound, clock |
 | `packages/konpyuuta/src/components/BottomPanel.tsx` | Front panel: launchers, Show Desktop, workspaces |
 | `packages/konpyuuta/src/components/Wallpaper.tsx` | Animated liquid wallpaper shader |
+| `packages/konpyuuta/src/components/VortexWallpaper.tsx` | Procedural green vortex wallpaper shader |
 | `packages/konpyuuta/src/components/apps/DesktopSettings.tsx` | Wallpaper and sound settings |
 | `packages/konpyuuta/src/components/Desktop.tsx` | Wallpaper and launcher icons |
 | `packages/konpyuuta/src/components/Window.tsx` | Titlebar, drag, resize, maximize, minimize |
@@ -160,7 +161,7 @@ ffmpeg -framerate 12 -i /tmp/club-mutant-gothic-sword/review/%03d.png -plays 0 -
 
 ### Desktop shell
 
-The shell blends CDE structure with the liquid look: thick beveled window frames, square beveled buttons, monospace small-caps chrome and a front panel, in glossy green glass (`styles/desktop.css`, `--lx-*` variables). The sword cursor is kept. Wallpaper is a setting: **Liquid signal** (default) is `Wallpaper.tsx`, a small WebGL shader that ripples the liquid image, holds still under reduced motion, and falls back to the static CSS image without WebGL; **Plain blue** is a flat gradient. App interiors keep their dark liquid skins from `liquid.css`, `appSkins.css`, and `buddy.css`, scoped by the window's `data-app` attribute.
+The shell blends CDE structure with the liquid look: thick beveled window frames, square beveled buttons, monospace small-caps chrome and a front panel, in glossy green glass (`styles/desktop.css`, `--lx-*` variables). The sword cursor is kept. Wallpaper is a setting: **Liquid signal** (default) is `Wallpaper.tsx`, a small WebGL shader that ripples the liquid image, holds still under reduced motion, and falls back to the static CSS image without WebGL; **Green vortex** (`VortexWallpaper.tsx`) is a procedural galaxy shader (spiral dust arms, bright core, twinkling stars) with no image, a CSS gradient fallback, and one still frame under reduced motion; **Plain blue** is a flat gradient. App interiors keep their dark liquid skins from `liquid.css`, `appSkins.css`, and `buddy.css`, scoped by the window's `data-app` attribute.
 
 ### UI copy
 

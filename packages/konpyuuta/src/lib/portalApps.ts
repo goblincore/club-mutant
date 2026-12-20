@@ -8,7 +8,7 @@ export const PORTAL_APPS = [
   { app: 'mutantmail', name: 'Postbox', group: 'Internet', size: { width: 860, height: 600 } },
   { app: 'help', name: 'Help', group: 'Help', size: { width: 620, height: 520 } },
   { app: 'guides', name: 'Guides', group: 'Help', size: { width: 620, height: 520 } },
-  { app: 'settings', name: 'Settings', group: 'System', size: { width: 480, height: 400 } },
+  { app: 'settings', name: 'Settings', group: 'System', size: { width: 480, height: 500 } },
 ] as const
 export type PortalAppId = typeof PORTAL_APPS[number]['app']
 

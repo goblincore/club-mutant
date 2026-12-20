@@ -3,6 +3,7 @@ import liquidPreview from '../../assets/liquid-signal.jpg?url'
 
 const WALLPAPERS: { id: Wallpaper; name: string; note: string }[] = [
   { id: 'liquid', name: 'Liquid signal', note: 'Animated green glass' },
+  { id: 'vortex', name: 'Green vortex', note: 'Swirling galaxy' },
   { id: 'blue', name: 'Plain blue', note: 'Quiet and flat' },
 ]
 

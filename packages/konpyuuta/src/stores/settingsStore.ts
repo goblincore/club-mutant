@@ -11,7 +11,7 @@ interface Palette {
   titlebarText: string
 }
 
-export type Wallpaper = 'liquid' | 'blue'
+export type Wallpaper = 'liquid' | 'vortex' | 'blue'
 
 interface SettingsStoreState {
   palette: Palette
