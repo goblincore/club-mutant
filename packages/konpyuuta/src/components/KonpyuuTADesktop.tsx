@@ -15,11 +15,19 @@ import { Messenger } from './apps/Messenger'
 import { AnimatedSwordCursor } from './AnimatedSwordCursor'
 import { AudioManager } from '../lib/audioManager'
 import { BootSequence } from './BootSequence'
+import { getStage, updateStage } from '../lib/stage'
 
 interface KonpyuuTADesktopProps { onShutdown: () => void }
 
 export function KonpyuuTADesktop({ onShutdown }: KonpyuuTADesktopProps) {
   const [booting, setBooting] = useState(true)
+  const [stage, setStage] = useState(getStage)
+  useEffect(() => {
+    const resize = () => setStage({ ...updateStage() })
+    resize()
+    window.addEventListener('resize', resize)
+    return () => window.removeEventListener('resize', resize)
+  }, [])
   const finishBoot = useCallback(() => setBooting(false), [])
   const windows = useWindowStore((s) => s.windows)
   const ids = Object.keys(windows)
@@ -38,6 +46,7 @@ export function KonpyuuTADesktop({ onShutdown }: KonpyuuTADesktopProps) {
   useEffect(() => { useMessengerStore.getState().setActiveConversation(null) }, [])
 
   return <div className="cde-root liquid-signal lx-desktop" data-theme={theme}>
+    <div className="lx-stage" style={{ width: stage.width, height: stage.height, transform: `scale(${stage.scale})` }}>
     {!booting && <>
       <Desktop />
       <TopPanel onShutdown={onShutdown} />
@@ -52,6 +61,7 @@ export function KonpyuuTADesktop({ onShutdown }: KonpyuuTADesktopProps) {
     </>}
     {booting && <BootSequence onComplete={finishBoot} />}
     <NotificationPopup />
+    </div>
     <AnimatedSwordCursor />
   </div>
 }

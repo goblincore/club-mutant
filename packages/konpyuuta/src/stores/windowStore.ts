@@ -1,15 +1,15 @@
 import { create } from 'zustand'
 import type { WindowState } from '../types'
+import { getStage } from '../lib/stage'
 
 // Heights of the top bar and the bottom front panel; windows live between them.
 export const PANEL_TOP = 28
 export const PANEL_BOTTOM = 60
 export const WORKSPACE_COUNT = 4
 
-// The area windows may occupy: the viewport between the top and bottom panels.
+// The area windows may occupy: the stage between the top and bottom panels.
 function workArea() {
-  const width = typeof window === 'undefined' ? 1280 : window.innerWidth
-  const height = typeof window === 'undefined' ? 800 : window.innerHeight
+  const { width, height } = getStage()
   return { width, height: height - PANEL_TOP - PANEL_BOTTOM }
 }
 
