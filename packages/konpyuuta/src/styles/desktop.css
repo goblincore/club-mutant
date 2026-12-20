@@ -223,7 +223,7 @@
 
 /* One typeface across the whole system. Logos/wordmarks, the boot screen's ASCII art
    and preformatted text keep their own faces. Sizes and weights stay with each app. */
-.cde-root.lx-desktop :is(*):not(.gb-root, .gb-root *, .mm-root, .mm-root *, .app-wordmark, .app-wordmark *, .tt-wordmark, .tt-wordmark *, svg, svg *, pre, code, .cde-boot-screen, .cde-boot-screen *) {
+.cde-root.lx-desktop :is(*):not(.gb-root, .gb-root *, .mm-root, .mm-root *, .ml-root, .ml-root *, .app-wordmark, .app-wordmark *, .tt-wordmark, .tt-wordmark *, svg, svg *, pre, code, .cde-boot-screen, .cde-boot-screen *) {
   font-family: var(--lx-font) !important;
 }
 
@@ -245,6 +245,6 @@
 .lx-desktop[data-theme="light"] .lx-front { filter: invert(1) hue-rotate(180deg) drop-shadow(0 8px 16px #0007); box-shadow: inset 0 1px 0 #ffffff26; }
 .lx-desktop[data-theme="light"] :is(.lx-top, .lx-front, .lx-window, .cde-notification) :is(img, picture, canvas, video, iframe, .lx-wallpaper-preview, .tt-wordmark svg) { filter: hue-rotate(180deg) invert(1); }
 /* The guestbook is paper in both themes: undo the inversion for its content, photos included. */
-.lx-desktop[data-theme="light"] .lx-window :is(.gb-root, [data-app="messenger"] .mm-root) { filter: invert(1) hue-rotate(180deg); }
-.lx-desktop[data-theme="light"] .lx-window :is(.gb-root, [data-app="messenger"] .mm-root) :is(img, picture, canvas) { filter: none; }
+.lx-desktop[data-theme="light"] .lx-window :is(.gb-root, [data-app="messenger"] .mm-root, [data-app="mutantmail"] .ml-root) { filter: invert(1) hue-rotate(180deg); }
+.lx-desktop[data-theme="light"] .lx-window :is(.gb-root, [data-app="messenger"] .mm-root, [data-app="mutantmail"] .ml-root) :is(img, picture, canvas) { filter: none; }
 .lx-desktop[data-theme="light"] .lx-menu { background: #15281a; }
