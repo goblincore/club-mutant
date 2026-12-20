@@ -104,7 +104,7 @@ export function BootSequence({ onComplete }: BootSequenceProps) {
     }
 
     // Final success line
-    sequence.push({ text: '[    OK    ] NEETscape ready.', cls: 'boot-desktop' })
+    sequence.push({ text: '[    OK    ] The toobs are ready.', cls: 'boot-desktop' })
 
     const total = sequence.length
 
@@ -129,7 +129,7 @@ export function BootSequence({ onComplete }: BootSequenceProps) {
 
     const startDelay = loginDelay + 200
     timeouts.push(setTimeout(() => {
-      setLines((prev) => [...prev, { text: 'Starting KonpyuuTA...', cls: 'boot-desktop' }])
+      setLines((prev) => [...prev, { text: 'Starting KonpyuuTA... (be gentle)', cls: 'boot-desktop' }])
       setDone(true)
       AudioManager.playStartupChime()
     }, startDelay))
