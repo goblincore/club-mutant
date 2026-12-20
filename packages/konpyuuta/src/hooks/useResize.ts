@@ -1,4 +1,5 @@
 import { useCallback } from 'react'
+import { getStage } from '../lib/stage'
 
 export type ResizeEdge = 'n' | 's' | 'e' | 'w' | 'ne' | 'nw' | 'se' | 'sw'
 
@@ -25,8 +26,9 @@ export function useResize({ minWidth = 200, minHeight = 100, onResize }: UseResi
       const startState = { ...startPos, position: { ...startPos.position }, size: { ...startPos.size } }
 
       const handleMove = (e: PointerEvent) => {
-        const dx = e.clientX - startX
-        const dy = e.clientY - startY
+        const { scale } = getStage()
+        const dx = (e.clientX - startX) / scale
+        const dy = (e.clientY - startY) / scale
         let { x, y } = startState.position
         let { width, height } = startState.size
 

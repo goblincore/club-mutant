@@ -2,7 +2,7 @@ import { useWindowStore } from '../../stores/windowStore'
 import { DESKTOP_ICONS } from '../../lib/socialIcons'
 
 const APPS = [
-  { id: 'mutanttube', label: 'TinyTubes', icon: DESKTOP_ICONS.mutanttube },
+  { id: 'mutanttube', label: 'Toobs', icon: DESKTOP_ICONS.mutanttube },
   { id: 'mutantbook', label: 'Guestbook', icon: DESKTOP_ICONS.mutantbook },
   { id: 'messenger', label: 'Messenger', icon: DESKTOP_ICONS.messenger },
   { id: 'mutantmail', label: 'Postbox', icon: DESKTOP_ICONS.mutantmail },

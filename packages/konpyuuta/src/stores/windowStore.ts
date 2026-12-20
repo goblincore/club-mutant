@@ -1,22 +1,37 @@
 import { create } from 'zustand'
 import type { WindowState } from '../types'
+import { getStage } from '../lib/stage'
+
+// Heights of the top bar and the bottom front panel; windows live between them.
+export const PANEL_TOP = 28
+export const PANEL_BOTTOM = 60
+export const WORKSPACE_COUNT = 4
+
+// The area windows may occupy: the stage between the top and bottom panels.
+function workArea() {
+  const { width, height } = getStage()
+  return { width, height: height - PANEL_TOP - PANEL_BOTTOM }
+}
+
+const topWindow = (windows: WindowState[]) => windows.sort((a, b) => b.zIndex - a.zIndex)[0]
 
 interface WindowStoreState {
   windows: Record<string, WindowState>
   activeWindowId: string | null
   currentWorkspace: number
   nextZIndex: number
+  // Windows minimized by Show Desktop, so a second press can bring them back.
+  desktopHidden: string[]
 
   openWindow: (app: string, opts?: Partial<Omit<WindowState, 'id' | 'app'>>) => string
   closeWindow: (id: string) => void
   focusWindow: (id: string) => void
-  showHome: () => void
+  restoreWindow: (id: string) => void
+  showDesktop: () => void
   moveWindow: (id: string, pos: { x: number; y: number }) => void
   resizeWindow: (id: string, size: { width: number; height: number }) => void
   minimizeWindow: (id: string) => void
-  unminimizeWindow: (id: string) => void
   maximizeWindow: (id: string) => void
-  shadeWindow: (id: string) => void
   switchWorkspace: (n: number) => void
   setWindowProps: (id: string, props: Record<string, unknown>) => void
 }
@@ -26,20 +41,29 @@ export const useWindowStore = create<WindowStoreState>((set, get) => ({
   activeWindowId: null,
   currentWorkspace: 0,
   nextZIndex: 100,
+  desktopHidden: [],
 
   openWindow: (app, opts = {}) => {
     const id = crypto.randomUUID()
-    const { nextZIndex, currentWorkspace } = get()
+    const { nextZIndex, currentWorkspace, windows } = get()
+    const area = workArea()
+    const size = {
+      width: Math.min(opts.size?.width ?? 800, area.width - 16),
+      height: Math.min(opts.size?.height ?? 600, area.height - 16),
+    }
+    const cascade = Object.keys(windows).length % 8
     const newWindow: WindowState = {
       id,
       app,
       title: opts.title ?? app,
-      position: opts.position ?? { x: 80 + Math.floor(Math.random() * 80), y: 60 + Math.floor(Math.random() * 60) },
-      size: opts.size ?? { width: 800, height: 600 },
+      position: opts.position ?? {
+        x: Math.max(8, Math.min(48 + cascade * 28, area.width - size.width - 8)),
+        y: PANEL_TOP + Math.max(8, Math.min(24 + cascade * 28, area.height - size.height - 8)),
+      },
+      size,
       zIndex: nextZIndex,
       minimized: opts.minimized ?? false,
       maximized: opts.maximized ?? false,
-      shaded: opts.shaded ?? false,
       workspace: opts.workspace ?? currentWorkspace,
       props: opts.props,
     }
@@ -53,10 +77,16 @@ export const useWindowStore = create<WindowStoreState>((set, get) => ({
 
   closeWindow: (id) => {
     set((state) => {
-      const { [id]: _removed, ...rest } = state.windows
+      const { [id]: closed, ...rest } = state.windows
+      if (!closed) return {}
+      // Hand focus to the next window up in the same workspace.
+      const next = state.activeWindowId === id
+        ? topWindow(Object.values(rest).filter((w) => w.workspace === closed.workspace && !w.minimized))
+        : undefined
       return {
         windows: rest,
-        activeWindowId: state.activeWindowId === id ? null : state.activeWindowId,
+        activeWindowId: state.activeWindowId === id ? next?.id ?? null : state.activeWindowId,
+        desktopHidden: state.desktopHidden.filter((hidden) => hidden !== id),
       }
     })
   },
@@ -65,26 +95,51 @@ export const useWindowStore = create<WindowStoreState>((set, get) => ({
     set((state) => {
       const win = state.windows[id]
       if (!win) return {}
+      if (state.activeWindowId === id && win.zIndex === state.nextZIndex - 1) return {}
       return {
-        windows: {
-          ...state.windows,
-          [id]: { ...win, zIndex: state.nextZIndex },
-        },
+        windows: { ...state.windows, [id]: { ...win, zIndex: state.nextZIndex } },
         activeWindowId: id,
         nextZIndex: state.nextZIndex + 1,
       }
     })
   },
 
-  showHome: () => set({ activeWindowId: null }),
+  // Bring a window forward from anywhere: its workspace, minimized, or behind others.
+  restoreWindow: (id) => {
+    set((state) => {
+      const win = state.windows[id]
+      if (!win) return {}
+      return {
+        currentWorkspace: win.workspace,
+        windows: { ...state.windows, [id]: { ...win, minimized: false, zIndex: state.nextZIndex } },
+        activeWindowId: id,
+        nextZIndex: state.nextZIndex + 1,
+        desktopHidden: [],
+      }
+    })
+  },
+
+  showDesktop: () => {
+    set((state) => {
+      const here = Object.values(state.windows).filter((w) => w.workspace === state.currentWorkspace)
+      const open = here.filter((w) => !w.minimized)
+      const windows = { ...state.windows }
+      if (open.length) {
+        open.forEach((w) => { windows[w.id] = { ...w, minimized: true } })
+        return { windows, activeWindowId: null, desktopHidden: open.map((w) => w.id) }
+      }
+      const back = state.desktopHidden.filter((id) => windows[id]?.workspace === state.currentWorkspace)
+      if (!back.length) return {}
+      back.forEach((id) => { windows[id] = { ...windows[id], minimized: false } })
+      return { windows, activeWindowId: topWindow(back.map((id) => windows[id])).id, desktopHidden: [] }
+    })
+  },
 
   moveWindow: (id, pos) => {
     set((state) => {
       const win = state.windows[id]
       if (!win) return {}
-      return {
-        windows: { ...state.windows, [id]: { ...win, position: pos } },
-      }
+      return { windows: { ...state.windows, [id]: { ...win, position: pos } } }
     })
   },
 
@@ -92,9 +147,7 @@ export const useWindowStore = create<WindowStoreState>((set, get) => ({
     set((state) => {
       const win = state.windows[id]
       if (!win) return {}
-      return {
-        windows: { ...state.windows, [id]: { ...win, size } },
-      }
+      return { windows: { ...state.windows, [id]: { ...win, size } } }
     })
   },
 
@@ -102,21 +155,12 @@ export const useWindowStore = create<WindowStoreState>((set, get) => ({
     set((state) => {
       const win = state.windows[id]
       if (!win) return {}
+      const next = state.activeWindowId === id
+        ? topWindow(Object.values(state.windows).filter((w) => w.id !== id && w.workspace === win.workspace && !w.minimized))
+        : undefined
       return {
         windows: { ...state.windows, [id]: { ...win, minimized: true } },
-        activeWindowId: state.activeWindowId === id ? null : state.activeWindowId,
-      }
-    })
-  },
-
-  unminimizeWindow: (id) => {
-    set((state) => {
-      const win = state.windows[id]
-      if (!win) return {}
-      return {
-        windows: { ...state.windows, [id]: { ...win, minimized: false, zIndex: state.nextZIndex } },
-        activeWindowId: id,
-        nextZIndex: state.nextZIndex + 1,
+        activeWindowId: state.activeWindowId === id ? next?.id ?? null : state.activeWindowId,
       }
     })
   },
@@ -125,33 +169,23 @@ export const useWindowStore = create<WindowStoreState>((set, get) => ({
     set((state) => {
       const win = state.windows[id]
       if (!win) return {}
-      return {
-        windows: { ...state.windows, [id]: { ...win, maximized: !win.maximized } },
-      }
-    })
-  },
-
-  shadeWindow: (id) => {
-    set((state) => {
-      const win = state.windows[id]
-      if (!win) return {}
-      return {
-        windows: { ...state.windows, [id]: { ...win, shaded: !win.shaded } },
-      }
+      return { windows: { ...state.windows, [id]: { ...win, maximized: !win.maximized } } }
     })
   },
 
   switchWorkspace: (n) => {
-    set({ currentWorkspace: n })
+    set((state) => ({
+      currentWorkspace: n,
+      activeWindowId: topWindow(Object.values(state.windows).filter((w) => w.workspace === n && !w.minimized))?.id ?? null,
+      desktopHidden: [],
+    }))
   },
 
   setWindowProps: (id, props) => {
     set((state) => {
       const win = state.windows[id]
       if (!win) return {}
-      return {
-        windows: { ...state.windows, [id]: { ...win, props: { ...win.props, ...props } } },
-      }
+      return { windows: { ...state.windows, [id]: { ...win, props: { ...win.props, ...props } } } }
     })
   },
 }))

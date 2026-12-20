@@ -92,6 +92,6 @@
 }
 
 
-.portal-shell .portal-boot-skip { position:absolute; top:14px; right:18px; z-index:1; padding:6px 10px; background:#080b08; color:#b1bba8; border:1px solid #57634b; border-radius:0; font:11px monospace; }
+.lx-desktop .portal-boot-skip { position:absolute; top:14px; right:18px; z-index:1; padding:6px 10px; background:#080b08; color:#b1bba8; border:1px solid #57634b; border-radius:0; font:11px monospace; }
 @media(max-width:650px) { .cde-boot-screen { font-size:9px; padding-top:45px; } .boot-logo { font-size:clamp(6px,1.7vw,10px); } }
 @media(prefers-reduced-motion:reduce) { .cde-boot-line { animation:none; opacity:1; } .cde-boot-progress-bar { transition:none; } }

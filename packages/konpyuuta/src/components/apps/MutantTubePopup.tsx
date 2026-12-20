@@ -83,7 +83,7 @@ export function MutantTubePopup({
 
   return (
     <div className="mt-popup-overlay" onClick={onCancel}>
-      <div ref={dialogRef} className="mt-popup" role="dialog" aria-modal="true" aria-label={title || "TinyTubes"} onClick={(e) => e.stopPropagation()} onKeyDown={handleKeyDown}>
+      <div ref={dialogRef} className="mt-popup" role="dialog" aria-modal="true" aria-label={title || "Toobs"} onClick={(e) => e.stopPropagation()} onKeyDown={handleKeyDown}>
 
         {title && (
           <div className="mt-popup-header">

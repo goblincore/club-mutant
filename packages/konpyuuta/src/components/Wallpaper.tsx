@@ -24,8 +24,8 @@ void main(){
   gl_FragColor=vec4(color,1.);
 }`
 
-/** Texture refraction, rather than a 3D scene. Static wallpaper remains the fallback. */
-export function PortalWallpaper({ animate }: { animate: boolean }) {
+/** Texture refraction, rather than a 3D scene. The CSS background image is the fallback, and the shader holds still under reduced motion. */
+export function Wallpaper({ animate = true }: { animate?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const moving = useRef(animate)
   const refresh = useRef<(() => void) | null>(null)
@@ -80,7 +80,8 @@ export function PortalWallpaper({ animate }: { animate: boolean }) {
       const rect = surface.getBoundingClientRect()
       const scale = Math.min(window.devicePixelRatio || 1, 1, 1200/Math.max(rect.width, 1))
       surface.width = Math.max(1, Math.round(rect.width*scale)); surface.height = Math.max(1, Math.round(rect.height*scale))
-      gl.viewport(0,0,surface.width,surface.height); resume()
+      gl.viewport(0,0,surface.width,surface.height); // Resizing clears the canvas: repaint right now so no black frame shows.
+      cancelAnimationFrame(frame); last = 0; draw(performance.now())
     }
     const image = new Image()
     image.onload = () => {
@@ -102,5 +103,5 @@ export function PortalWallpaper({ animate }: { animate: boolean }) {
       document.removeEventListener('visibilitychange', resume); motion.removeEventListener('change', resume); release()
     }
   }, [])
-  return <div className="portal-wallpaper" aria-hidden="true"><canvas ref={canvas} /></div>
+  return <div className="lx-wallpaper" aria-hidden="true"><canvas ref={canvas} /></div>
 }

@@ -1,0 +1,250 @@
+/* Desktop shell: a CDE-style layout (beveled frames, front panel with workspaces)
+   in glossy liquid-green glass. App interiors keep their skins (liquid.css, appSkins.css, buddy.css). */
+.cde-root.lx-desktop {
+  --lx-top-h: 28px; --lx-bottom-h: 60px;
+  --lx-ink: #e3f5cf; --lx-ink-dim: #9ab98a; --lx-acid: #b6ff62; --lx-acid-dk: #4f9a2a;
+  --lx-frame: #2b4528; --lx-frame-dim: #1d2f1c;
+  --lx-hi: #8fb56a; --lx-lo: #060d06; --lx-line: #0a160a;
+  --lx-glass: linear-gradient(#35592f 0%, #24401f 49%, #162a14 50%, #0f1f0f 100%);
+  --lx-font: system-ui, -apple-system, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif;
+  font: 12px/1.4 var(--lx-font); letter-spacing: .02em;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  background: #050d07; color: var(--lx-ink);
+}
+.cde-root.lx-desktop::after { display: none; }
+
+/* Behind the stage: never black while it resizes. */
+.cde-root.lx-desktop[data-wallpaper="clouds"] { background: #9cc6f2; }
+.cde-root.lx-desktop[data-wallpaper="vortex"] { background: #04150a; }
+.cde-root.lx-desktop[data-wallpaper="liquid"] { background: #041008; }
+.cde-root.lx-desktop[data-wallpaper="blue"] { background: #26364c; }
+
+/* The stage is laid out at up to ~800x600 and scaled to fill the screen (see lib/stage.ts). */
+.lx-stage { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; }
+
+/* Soft look: a hair of blur over the whole screen, plus a gentle glow and darker rounded edge. Never blocks input. */
+.lx-stage.lx-soft { filter: blur(.45px); }
+.lx-crt {
+  position: absolute; inset: 0; z-index: 2147483000; pointer-events: none; border-radius: 18px / 14px; overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, #ffffff12 0%, transparent 60%),
+    radial-gradient(ellipse at center, transparent 62%, #00000022 88%, #00000070 100%);
+  box-shadow: inset 0 0 50px #00000060, inset 0 0 5px #0008;
+}
+
+/* ── Desktop: the liquid wallpaper under a soft vignette ── */
+.lx-desktop-surface {
+  position: absolute; inset: 0; padding: calc(var(--lx-top-h) + 14px) 14px calc(var(--lx-bottom-h) + 14px);
+  background: radial-gradient(ellipse at center, transparent 40%, #010a04bb 100%), #041008 url('../assets/liquid-signal.webp') center/cover no-repeat;
+}
+.lx-icons { display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; gap: 8px; height: 100%; }
+.cde-root .lx-icon {
+  display: flex; flex-direction: column; align-items: center; gap: 5px; width: 92px; padding: 6px 4px; border: 1px solid transparent; border-radius: 3px;
+  background: transparent; color: var(--lx-ink); cursor: inherit; font: inherit; user-select: none;
+}
+.lx-icon picture, .lx-icon img { display: block; width: 58px; height: 58px; object-fit: contain; filter: drop-shadow(0 4px 5px #000a); pointer-events: none; }
+.lx-icon span { max-width: 100%; padding: 1px 5px; text-shadow: 0 1px 3px #000, 0 0 8px #000; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cde-root .lx-icon:hover { background: #b6ff6214; }
+.cde-root .lx-icon[aria-pressed="true"] { background: #b6ff6224; border-color: #b6ff6270; box-shadow: 0 0 14px #9ad64940; }
+.cde-root .lx-icon[aria-pressed="true"] span { background: var(--lx-acid); color: #0c1a08; text-shadow: none; }
+.cde-root .lx-icon:focus-visible { outline: 1px dotted var(--lx-acid); outline-offset: 1px; }
+
+/* ── Panels: beveled glass bars ── */
+.lx-panel {
+  position: absolute; left: 0; right: 0; z-index: 9000; box-sizing: border-box; display: flex; align-items: center; gap: 4px;
+  background: var(--lx-glass); color: var(--lx-ink);
+  box-shadow: inset 0 1px 0 #c5ff9055, inset 0 -1px 0 #000a;
+}
+.lx-top { top: 0; height: var(--lx-top-h); padding: 0 5px; border-bottom: 1px solid var(--lx-line); }
+.lx-bottom { bottom: 0; height: var(--lx-bottom-h); justify-content: center; align-items: flex-end; padding: 0 8px 10px; background: none; box-shadow: none; pointer-events: none; }
+.cde-root .lx-panel button {
+  display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 9px; border: 1px solid var(--lx-line); border-radius: 2px;
+  background: linear-gradient(#2f4f2a, #1a301a); color: inherit; font: inherit; cursor: inherit; outline: none;
+  box-shadow: inset 1px 1px 0 #9bc97a70, inset -1px -1px 0 #000a;
+}
+.cde-root .lx-panel button:hover { background: linear-gradient(#3d6535, #223d20); color: #f2ffe0; }
+.cde-root .lx-panel button:active, .cde-root .lx-panel button[aria-pressed="true"] { background: #142614; box-shadow: inset 1px 1px 0 #000b, inset -1px -1px 0 #9bc97a50; }
+.cde-root .lx-panel button:focus-visible { outline: 1px dotted var(--lx-acid); outline-offset: 1px; }
+.lx-panel svg { width: 14px; height: 14px; flex: none; }
+
+.lx-menu-root { position: relative; }
+.cde-root .lx-panel .lx-apps-btn { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.cde-root .lx-panel .lx-apps-btn[aria-expanded="true"] { color: var(--lx-acid); }
+.lx-menu {
+  position: absolute; top: calc(var(--lx-top-h) - 4px); left: 0; min-width: 240px; padding: 4px; z-index: 5;
+  background: #15281a; border: 1px solid #000; box-shadow: inset 1px 1px 0 #8fb56a90, inset -1px -1px 0 #000, 0 10px 26px #000a;
+}
+.lx-menu-heading { padding: 6px 8px 2px; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: var(--lx-ink-dim); }
+.cde-root .lx-panel .lx-menu-item {
+  display: flex; width: 100%; height: 28px; padding: 0 8px; gap: 9px; border: 1px solid transparent; border-radius: 2px;
+  background: none; box-shadow: none; text-align: left; font-size: 12px; letter-spacing: 0;
+}
+.cde-root .lx-panel .lx-menu-item:hover, .cde-root .lx-panel .lx-menu-item:focus-visible {
+  background: linear-gradient(#b8ff69, #7cc43e); color: #0c1a08; border-color: #315b1c; outline: none; box-shadow: inset 0 1px 0 #f1ffd4;
+}
+.lx-menu-item img { width: 20px; height: 20px; object-fit: contain; }
+.lx-menu-sep { height: 2px; margin: 4px 2px; border-top: 1px solid #000; border-bottom: 1px solid #5a8043; }
+
+.lx-tasks { flex: 1; min-width: 0; display: flex; gap: 3px; padding: 0 4px; overflow: hidden; }
+.cde-root .lx-panel .lx-task { flex: 0 1 170px; min-width: 34px; justify-content: flex-start; }
+.lx-task img { width: 16px; height: 16px; object-fit: contain; flex: none; }
+.lx-task span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cde-root .lx-panel .lx-task[data-minimized] { opacity: .6; font-style: italic; }
+.cde-root .lx-panel .lx-task[data-active] { color: var(--lx-acid); }
+
+.lx-tray { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.lx-friends i { width: 7px; height: 7px; border-radius: 50%; background: #5d6e55; box-shadow: inset 0 1px 1px #fff5; }
+.lx-friends[data-online="true"] i { background: var(--lx-acid); box-shadow: 0 0 6px var(--lx-acid); }
+.lx-friends span { opacity: .8; }
+.lx-clock { padding: 0 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ── Front panel: a floating dock ── */
+.lx-front {
+  display: flex; align-items: center; gap: 6px; height: 46px; padding: 0 8px; max-width: 100%; box-sizing: border-box; pointer-events: auto;
+  background: #12261aeb; border: 1px solid #b6ff6238; border-radius: 16px;
+  box-shadow: inset 0 1px 0 #ffffff26, 0 10px 28px #000a;
+}
+.lx-front-sep { align-self: stretch; margin: 10px 2px; border-left: 1px solid #b6ff6224; }
+.lx-launchers { display: flex; gap: 2px; }
+.cde-root .lx-panel .lx-dock-btn, .cde-root .lx-panel .lx-space {
+  background: transparent; border: 0; box-shadow: none; border-radius: 10px;
+}
+.cde-root .lx-panel .lx-dock-btn { position: relative; width: 40px; height: 38px; padding: 0; justify-content: center; }
+.cde-root .lx-panel .lx-dock-btn:hover, .cde-root .lx-panel .lx-space:hover { background: #b6ff6224; }
+.lx-dock-btn img { width: 30px; height: 30px; object-fit: contain; filter: drop-shadow(0 2px 2px #0009); transition: transform .12s; }
+.lx-dock-btn:hover img { transform: translateY(-2px) scale(1.06); }
+.lx-dock-btn svg { width: 20px; height: 20px; }
+.lx-dock-btn i { position: absolute; left: 50%; bottom: 1px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: transparent; }
+.lx-dock-btn[data-running] i { background: #8fb56a; }
+.lx-dock-btn[data-active] i { background: var(--lx-acid); box-shadow: 0 0 6px var(--lx-acid); }
+.lx-spaces { display: flex; gap: 2px; }
+.cde-root .lx-panel .lx-space { position: relative; width: 28px; height: 28px; justify-content: center; padding: 0; font-size: 12px; font-variant-numeric: tabular-nums; }
+.cde-root .lx-panel .lx-space[aria-pressed="true"] { color: #0c1a08; background: var(--lx-acid); }
+.lx-space i { position: absolute; right: 4px; top: 4px; width: 4px; height: 4px; border-radius: 50%; background: transparent; }
+.lx-space i[data-occupied] { background: currentColor; opacity: .75; }
+
+/* ── Windows: thick beveled frame, glossy titlebar ── */
+.lx-window {
+  position: absolute; display: flex; flex-direction: column; box-sizing: border-box; min-width: 280px; min-height: 180px; padding: 4px;
+  max-width: 100%; max-height: calc(100% - var(--lx-top-h) - var(--lx-bottom-h));
+  background: var(--lx-frame-dim); border: 1px solid #000; border-radius: 4px;
+  box-shadow: inset 1px 1px 0 #7da35a80, inset -1px -1px 0 #000, 0 8px 26px #000a;
+}
+.lx-window[hidden] { display: none; }
+.lx-window-active { background: var(--lx-frame); box-shadow: inset 1px 1px 0 var(--lx-hi), inset -1px -1px 0 #000, 0 12px 38px #000c, 0 0 0 1px #b6ff6230; }
+.lx-window-maximized { inset: var(--lx-top-h) 0 var(--lx-bottom-h) 0; max-width: none; max-height: none; border-radius: 0; border-left: 0; border-right: 0; }
+.lx-titlebar {
+  position: relative; display: flex; align-items: center; gap: 7px; flex: 0 0 26px; padding: 0 3px 0 6px; margin-bottom: 4px; overflow: hidden;
+  background: linear-gradient(#27402a 0%, #1b301d 49%, #122212 50%, #0e1b0e 100%); color: var(--lx-ink-dim);
+  border: 1px solid #000; border-radius: 2px; box-shadow: inset 1px 1px 0 #7da35a60, inset -1px -1px 0 #0008;
+  user-select: none; touch-action: none;
+}
+.lx-window-active .lx-titlebar {
+  background: linear-gradient(#a9f55d 0%, #6cc134 49%, #3a8420 50%, #2c6d18 100%); color: #0b1a07; text-shadow: 0 1px 0 #d9ffae80;
+  box-shadow: inset 1px 1px 0 #e6ffc4, inset -1px -1px 0 #1d4a10;
+}
+.lx-titlebar-icon { width: 16px; height: 16px; object-fit: contain; }
+.lx-titlebar-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-align: center; padding-right: 66px; }
+.lx-titlebar-buttons { display: flex; gap: 3px; margin-left: -66px; position: relative; z-index: 1; }
+.cde-root .lx-wbtn {
+  position: relative; width: 20px; height: 18px; padding: 0; border: 1px solid #0b1a07; border-radius: 2px; cursor: inherit;
+  background: linear-gradient(#e8ffc8, #8ed251); color: #12300a; box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #3f7c25;
+}
+.lx-window:not(.lx-window-active) .lx-wbtn { background: linear-gradient(#3f6038, #223820); color: #a9c999; border-color: #000; box-shadow: inset 1px 1px 0 #8fb56a70, inset -1px -1px 0 #000; }
+.cde-root .lx-wbtn:hover { background: linear-gradient(#fff, #bdf37f); }
+.cde-root .lx-wbtn-close:hover { background: linear-gradient(#ffb9a9, #e0533f); color: #fff; }
+.cde-root .lx-wbtn:active { background: #5c9a38; box-shadow: inset 1px 1px 0 #1d4a10; }
+.cde-root .lx-wbtn:focus-visible { outline: 1px dotted #fff; outline-offset: 1px; }
+.lx-wbtn::before, .lx-wbtn::after { content: ""; position: absolute; inset: 0; margin: auto; }
+.lx-wbtn-min::before { width: 4px; height: 4px; background: currentColor; }
+.lx-wbtn-max::before { width: 9px; height: 8px; border: 1px solid currentColor; border-top-width: 2px; box-sizing: border-box; }
+.lx-wbtn-close::before, .lx-wbtn-close::after { width: 10px; height: 2px; background: currentColor; }
+.lx-wbtn-close::before { transform: rotate(45deg); } .lx-wbtn-close::after { transform: rotate(-45deg); }
+.lx-window-body { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; background: #091109; border: 1px solid #000; box-shadow: 0 0 0 1px #5a8043, inset 0 0 14px #0009; user-select: text; }
+.lx-window-body > * { flex: 1; min-height: 0; }
+
+.lx-resize { position: absolute; z-index: 3; touch-action: none; }
+.lx-resize-n, .lx-resize-s { left: 8px; right: 8px; height: 6px; cursor: ns-resize; }
+.lx-resize-e, .lx-resize-w { top: 8px; bottom: 8px; width: 6px; cursor: ew-resize; }
+.lx-resize-n { top: -3px; } .lx-resize-s { bottom: -3px; } .lx-resize-e { right: -3px; } .lx-resize-w { left: -3px; }
+.lx-resize-ne, .lx-resize-nw, .lx-resize-se, .lx-resize-sw { width: 12px; height: 12px; }
+.lx-resize-ne { top: -3px; right: -3px; cursor: nesw-resize; } .lx-resize-sw { bottom: -3px; left: -3px; cursor: nesw-resize; }
+.lx-resize-nw { top: -3px; left: -3px; cursor: nwse-resize; } .lx-resize-se { bottom: -3px; right: -3px; cursor: nwse-resize; }
+
+/* Help and Guides */
+.lx-reading { overflow: auto; padding: clamp(20px, 5vw, 56px); color: #c9d8b5; font-size: 14px; line-height: 1.7; background: radial-gradient(ellipse at top right, #a4df7120, transparent 65%), #091109; }
+.lx-reading > img { width: 80px; height: 80px; object-fit: contain; }
+.lx-reading h1 { font: clamp(24px, 4vw, 36px) Georgia, serif; color: #e5f7d0; font-weight: normal; margin: 12px 0 20px; }
+.lx-reading dl { max-width: 650px; }
+.lx-reading dt { color: #e0f5c6; margin-top: 20px; }
+.lx-reading dd { margin: 3px 0 0; color: #9eb68a; }
+
+/* Notifications sit above the bottom panel. */
+.lx-desktop .cde-notifications-container { bottom: calc(var(--lx-bottom-h) + 12px); right: 12px; }
+.lx-desktop .cde-notification { border: 1px solid #000; border-radius: 3px; background: #15281a; color: var(--lx-ink); box-shadow: inset 1px 1px 0 #8fb56a90, 0 8px 22px #000a; font-family: inherit; }
+
+/* Small screens: windows fill the space between the panels. */
+@media (max-width: 650px) {
+  .lx-window { inset: var(--lx-top-h) 0 var(--lx-bottom-h) 0 !important; width: auto !important; height: auto !important; max-width: none; max-height: none; border-radius: 0; }
+  .lx-resize { display: none; }
+  .cde-root .lx-panel .lx-task { flex-basis: 34px; } .lx-task span, .lx-clock { display: none; }
+  .lx-front { gap: 4px; padding: 0 5px; } .lx-front-sep, .lx-spaces { display: none; } .lx-launchers { gap: 2px; }
+  .cde-root .lx-panel .lx-dock-btn { width: 36px; } .lx-dock-btn img { width: 27px; height: 27px; }
+  .lx-friends { font-size: 0; gap: 0; } .lx-friends span { font-size: 11px; margin-left: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .lx-icon picture { animation: none; } }
+
+/* Wallpaper: the shader canvas sits over a static image, which stays if WebGL is unavailable. */
+.lx-desktop-surface[data-wallpaper="vortex"] { background: radial-gradient(circle at 50% 50%, #c8ff8a 0%, #4fbf2a 7%, transparent 32%), conic-gradient(from 20deg at 50% 50%, #031208, #0f5a1c, #031208 25%, #1b7a2a, #031208 52%, #0f5a1c, #031208 78%, #1b7a2a, #031208); }
+.lx-desktop-surface[data-wallpaper="clouds"] { background: radial-gradient(ellipse 30% 14% at 22% 70%, #fffffff0, transparent), radial-gradient(ellipse 38% 16% at 70% 58%, #ffffffe0, transparent), radial-gradient(ellipse 28% 12% at 45% 86%, #ffffffe8, transparent), linear-gradient(#5fa4ee, #c6e2fb); }
+.lx-desktop-surface[data-wallpaper="clouds"] .lx-icon { color: #14305a; }
+.lx-desktop-surface[data-wallpaper="clouds"] .lx-icon span { text-shadow: 0 0 4px #fffffff0, 0 0 10px #ffffffc0; font-weight: 600; }
+.lx-desktop-surface[data-wallpaper="blue"] { background: radial-gradient(ellipse at 30% 20%, #4f6d8f 0%, transparent 60%), linear-gradient(160deg, #35506d, #1f2a36 70%); }
+.lx-wallpaper { position: absolute; inset: 0; z-index: 0; }
+.lx-wallpaper canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; }
+.lx-icons { position: relative; z-index: 1; }
+
+/* Settings */
+.lx-settings { display: flex; flex-direction: column; gap: 14px; padding: 16px; overflow: auto; color: var(--lx-ink); background: #0b150c; font-size: 12px; line-height: 1.5; letter-spacing: 0; }
+.lx-settings fieldset { margin: 0; padding: 10px 14px 14px; border: 1px solid #5a804360; border-radius: 3px; }
+.lx-settings legend { padding: 0 6px; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--lx-ink-dim); }
+.lx-wallpapers { display: flex; flex-wrap: wrap; gap: 12px; }
+.cde-root .lx-settings .lx-wallpaper-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 170px; padding: 8px; border: 1px solid #5a804380; border-radius: 3px; background: #101c11; color: var(--lx-ink); font: inherit; text-align: left; cursor: inherit; box-shadow: none; }
+.cde-root .lx-settings .lx-wallpaper-choice:hover { background: #172a18; }
+.cde-root .lx-settings .lx-wallpaper-choice[aria-checked="true"] { border-color: var(--lx-acid); box-shadow: 0 0 10px #b6ff6240; background: #172a18; }
+.cde-root .lx-settings .lx-wallpaper-choice:focus-visible { outline: 1px dotted var(--lx-acid); outline-offset: 2px; }
+.lx-wallpaper-preview { width: 100%; height: 74px; margin-bottom: 6px; border: 1px solid #000; border-radius: 2px; background: #041008 center/cover no-repeat; }
+.lx-wallpaper-preview[data-wallpaper="vortex"] { background: radial-gradient(circle at 50% 50%, #c8ff8a 0%, #4fbf2a 7%, transparent 32%), conic-gradient(from 20deg at 50% 50%, #031208, #0f5a1c, #031208 25%, #1b7a2a, #031208 52%, #0f5a1c, #031208 78%, #1b7a2a, #031208); }
+.lx-wallpaper-preview[data-wallpaper="clouds"] { background: radial-gradient(ellipse 30% 14% at 22% 70%, #fffffff0, transparent), radial-gradient(ellipse 38% 16% at 70% 58%, #ffffffe0, transparent), radial-gradient(ellipse 28% 12% at 45% 86%, #ffffffe8, transparent), linear-gradient(#5fa4ee, #c6e2fb); }
+.lx-wallpaper-preview[data-wallpaper="blue"] { background: radial-gradient(ellipse at 30% 20%, #4f6d8f 0%, transparent 60%), linear-gradient(160deg, #35506d, #1f2a36 70%); }
+.lx-wallpaper-choice small { color: var(--lx-ink-dim); }
+.lx-check { display: flex; align-items: center; gap: 8px; }
+.cde-root .lx-settings input[type="checkbox"] { width: 14px; height: 14px; accent-color: #8ed251; }
+
+/* One typeface across the whole system. Logos/wordmarks, the boot screen's ASCII art
+   and preformatted text keep their own faces. Sizes and weights stay with each app. */
+.cde-root.lx-desktop :is(*):not(.gb-root, .gb-root *, .mm-root, .mm-root *, .ml-root, .ml-root *, .app-wordmark, .app-wordmark *, .tt-wordmark, .tt-wordmark *, svg, svg *, pre, code, .cde-boot-screen, .cde-boot-screen *) {
+  font-family: var(--lx-font) !important;
+}
+
+/* Appearance toggle */
+.lx-themes { display: flex; gap: 8px; }
+.cde-root .lx-settings .lx-theme-choice { min-width: 90px; padding: 7px 14px; border: 1px solid #5a804380; border-radius: 3px; background: #101c11; color: var(--lx-ink); font: inherit; cursor: inherit; box-shadow: none; }
+.cde-root .lx-settings .lx-theme-choice[data-theme-option="light"] { background: #e8f2e3; color: #1d3318; }
+.cde-root .lx-settings .lx-theme-choice[aria-checked="true"] { border-color: var(--lx-acid); box-shadow: 0 0 10px #b6ff6240; font-weight: 700; }
+.cde-root .lx-settings .lx-theme-choice:focus-visible { outline: 1px dotted var(--lx-acid); outline-offset: 2px; }
+
+/* Light mode: the dark design is inverted and its hue turned back, so the shell and every app
+   interior follow without a second stylesheet. Pictures are counter-filtered to keep their colours.
+   Shadows are removed from the filtered box and re-added after the inversion. */
+.lx-desktop[data-theme="light"] :is(.lx-top, .lx-front, .lx-window, .cde-notification) { filter: invert(1) hue-rotate(180deg); }
+.lx-desktop[data-theme="light"] .lx-window { box-shadow: inset 1px 1px 0 var(--lx-hi), inset -1px -1px 0 #000; filter: invert(1) hue-rotate(180deg) drop-shadow(0 10px 18px #0007); }
+.lx-desktop[data-theme="light"] .lx-window-active { filter: invert(1) hue-rotate(180deg) drop-shadow(0 14px 26px #000a); }
+.lx-desktop[data-theme="light"] .lx-top { box-shadow: inset 0 1px 0 #c5ff9055; }
+.lx-desktop[data-theme="light"] .lx-menu, .lx-desktop[data-theme="light"] .cde-notification { box-shadow: inset 1px 1px 0 #8fb56a90, inset -1px -1px 0 #000; }
+.lx-desktop[data-theme="light"] .lx-front { filter: invert(1) hue-rotate(180deg) drop-shadow(0 8px 16px #0007); box-shadow: inset 0 1px 0 #ffffff26; }
+.lx-desktop[data-theme="light"] :is(.lx-top, .lx-front, .lx-window, .cde-notification) :is(img, picture, canvas, video, iframe, .lx-wallpaper-preview, .tt-wordmark svg) { filter: hue-rotate(180deg) invert(1); }
+/* The guestbook is paper in both themes: undo the inversion for its content, photos included. */
+.lx-desktop[data-theme="light"] .lx-window :is(.gb-root, [data-app="messenger"] .mm-root, [data-app="mutantmail"] .ml-root) { filter: invert(1) hue-rotate(180deg); }
+.lx-desktop[data-theme="light"] .lx-window :is(.gb-root, [data-app="messenger"] .mm-root, [data-app="mutantmail"] .ml-root) :is(img, picture, canvas) { filter: none; }
+.lx-desktop[data-theme="light"] .lx-menu { background: #15281a; }

@@ -1,4 +1,5 @@
 import { useCallback, useRef } from 'react'
+import { getStage } from '../lib/stage'
 
 interface UseDragOptions {
   onMove: (dx: number, dy: number) => void
@@ -19,8 +20,10 @@ export function useDrag({ onMove, onStart, onEnd }: UseDragOptions) {
 
     const handlePointerMove = (e: PointerEvent) => {
       if (!dragging.current) return
-      const dx = e.clientX - lastPos.current.x
-      const dy = e.clientY - lastPos.current.y
+      // Pointer coordinates are screen pixels; windows live on the (scaled) stage.
+      const { scale } = getStage()
+      const dx = (e.clientX - lastPos.current.x) / scale
+      const dy = (e.clientY - lastPos.current.y) / scale
       lastPos.current = { x: e.clientX, y: e.clientY }
       onMove(dx, dy)
     }

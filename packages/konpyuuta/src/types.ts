@@ -9,7 +9,6 @@ export interface WindowState {
   zIndex: number
   minimized: boolean
   maximized: boolean
-  shaded: boolean
   workspace: number
   props?: Record<string, unknown>
 }

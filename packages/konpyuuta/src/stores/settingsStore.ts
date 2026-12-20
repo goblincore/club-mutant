@@ -11,6 +11,9 @@ interface Palette {
   titlebarText: string
 }
 
+export type Theme = 'dark' | 'light'
+export type Wallpaper = 'liquid' | 'vortex' | 'clouds' | 'blue'
+
 interface SettingsStoreState {
   palette: Palette
   fontFamily: string
@@ -18,6 +21,9 @@ interface SettingsStoreState {
   soundEnabled: boolean
   cursorStyle: string
   fontPreset: string
+  wallpaper: Wallpaper
+  theme: Theme
+  crt: boolean
 
   setPalette: (palette: Palette) => void
   setFontFamily: (family: string) => void
@@ -25,6 +31,9 @@ interface SettingsStoreState {
   setSoundEnabled: (enabled: boolean) => void
   setCursorStyle: (style: string) => void
   setFontPreset: (key: string) => void
+  setWallpaper: (wallpaper: Wallpaper) => void
+  setTheme: (theme: Theme) => void
+  setCrt: (crt: boolean) => void
 }
 
 // Default palette derived from the first entry in cde_palettes.json ("Africa").
@@ -49,6 +58,9 @@ export const useSettingsStore = create<SettingsStoreState>()(
       soundEnabled: true,
       cursorStyle: 'default',
       fontPreset: '__default__',
+      wallpaper: 'clouds',
+      theme: 'light',
+      crt: true,
 
       setPalette: (palette) => set({ palette }),
       setFontFamily: (family) => set({ fontFamily: family }),
@@ -56,6 +68,9 @@ export const useSettingsStore = create<SettingsStoreState>()(
       setSoundEnabled: (enabled) => set({ soundEnabled: enabled }),
       setCursorStyle: (style) => set({ cursorStyle: style }),
       setFontPreset: (key) => set({ fontPreset: key }),
+      setWallpaper: (wallpaper) => set({ wallpaper }),
+      setTheme: (theme) => set({ theme }),
+      setCrt: (crt) => set({ crt }),
     }),
     {
       name: 'konpyuuta-settings',
