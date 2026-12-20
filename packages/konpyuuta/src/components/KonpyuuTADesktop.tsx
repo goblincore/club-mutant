@@ -3,6 +3,7 @@ import '../styles/desktop.css'
 import { useCallback, useEffect, useState } from 'react'
 import { useWindowStore } from '../stores/windowStore'
 import { useMessengerStore } from '../stores/messengerStore'
+import { useSettingsStore } from '../stores/settingsStore'
 import { Desktop } from './Desktop'
 import { TopPanel } from './TopPanel'
 import { BottomPanel } from './BottomPanel'
@@ -21,6 +22,7 @@ export function KonpyuuTADesktop({ onShutdown }: KonpyuuTADesktopProps) {
   const finishBoot = useCallback(() => setBooting(false), [])
   const windows = useWindowStore((s) => s.windows)
   const ids = Object.keys(windows)
+  const theme = useSettingsStore((s) => s.theme)
   const hasMessenger = Object.values(windows).some((w) => w.app === 'messenger')
 
   // One chime per newly opened window.
@@ -34,7 +36,7 @@ export function KonpyuuTADesktop({ onShutdown }: KonpyuuTADesktopProps) {
   // Land on the buddy list each visit.
   useEffect(() => { useMessengerStore.getState().setActiveConversation(null) }, [])
 
-  return <div className="cde-root liquid-signal lx-desktop">
+  return <div className="cde-root liquid-signal lx-desktop" data-theme={theme}>
     {!booting && <>
       <Desktop />
       <TopPanel onShutdown={onShutdown} />

@@ -1,5 +1,7 @@
-import { useSettingsStore, type Wallpaper } from '../../stores/settingsStore'
+import { useSettingsStore, type Theme, type Wallpaper } from '../../stores/settingsStore'
 import liquidPreview from '../../assets/liquid-signal.jpg?url'
+
+const THEMES: { id: Theme; name: string }[] = [{ id: 'dark', name: 'Dark' }, { id: 'light', name: 'Light' }]
 
 const WALLPAPERS: { id: Wallpaper; name: string; note: string }[] = [
   { id: 'liquid', name: 'Liquid signal', note: 'Animated green glass' },
@@ -9,8 +11,16 @@ const WALLPAPERS: { id: Wallpaper; name: string; note: string }[] = [
 
 export function DesktopSettings() {
   const wallpaper = useSettingsStore((s) => s.wallpaper)
+  const theme = useSettingsStore((s) => s.theme)
   const soundEnabled = useSettingsStore((s) => s.soundEnabled)
   return <div className="lx-settings">
+    <fieldset>
+      <legend>Appearance</legend>
+      <div className="lx-themes" role="radiogroup" aria-label="Appearance">
+        {THEMES.map(({ id, name }) =>
+          <button key={id} type="button" role="radio" aria-checked={theme === id} className="lx-theme-choice" data-theme-option={id} onClick={() => useSettingsStore.getState().setTheme(id)}>{name}</button>)}
+      </div>
+    </fieldset>
     <fieldset>
       <legend>Wallpaper</legend>
       <div className="lx-wallpapers" role="radiogroup" aria-label="Wallpaper">
