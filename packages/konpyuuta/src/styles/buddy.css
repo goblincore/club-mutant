@@ -2,7 +2,7 @@
 .cde-root.liquid-signal .lx-window[data-app="messenger"] .mm-root {
   --mm-font: ui-rounded, 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', 'Varela Round', 'Nunito', system-ui, sans-serif;
   --mm-ink: #4b3a68; --mm-soft: #9a88b5; --mm-pink: #ff7eb6; --mm-pink-dk: #e0629b; --mm-mint: #8fe0ae; --mm-line: #f2d4e8;
-  font-family: var(--mm-font); font-size: 13px; color: var(--mm-ink); -webkit-font-smoothing: auto;
+  box-sizing: border-box; font-family: var(--mm-font); font-size: 13px; color: var(--mm-ink); -webkit-font-smoothing: auto;
   background:
     radial-gradient(#ffffff90 1.5px, transparent 2px) 0 0 / 22px 22px,
     linear-gradient(170deg, #fff0f6, #f3f0ff 55%, #e8fbf2);

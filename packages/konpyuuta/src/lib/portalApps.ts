@@ -1,5 +1,6 @@
-import { useWindowStore } from '../stores/windowStore'
+import { useWindowStore, PANEL_TOP } from '../stores/windowStore'
 import { useMessengerStore } from '../stores/messengerStore'
+import { getStage } from './stage'
 
 export const PORTAL_APPS = [
   { app: 'mutanttube', name: 'Toobs', group: 'Internet', size: { width: 980, height: 680 } },
@@ -25,5 +26,11 @@ export function openPortalApp(app: PortalAppId) {
   if (app === 'messenger') useMessengerStore.getState().setActiveConversation(null)
   const existing = Object.values(store.windows).find((window) => window.app === app)
   if (existing) store.restoreWindow(existing.id)
-  else store.openWindow(app, { title: entry.name, size: entry.size })
+  else {
+    // Messenger docks to the right edge, like a buddy list; other apps cascade from the left.
+    const position = app === 'messenger'
+      ? { x: Math.max(8, getStage().width - entry.size.width - 14), y: PANEL_TOP + 10 }
+      : undefined
+    store.openWindow(app, { title: entry.name, size: entry.size, position })
+  }
 }
