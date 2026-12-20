@@ -2,9 +2,9 @@ import { useWindowStore, WORKSPACE_COUNT } from '../stores/windowStore'
 import { PORTAL_APPS, openPortalApp } from '../lib/portalApps'
 import { PORTAL_ICONS } from '../lib/socialIcons'
 
-const SPACE_NAMES = ['One', 'Two', 'Three', 'Four']
+const SPACE_NAMES = ['1', '2', '3', '4']
 
-// The front panel, after CDE: app launchers with running lights, then workspaces.
+// The front panel, after CDE, as a floating dock: app launchers with running lights, then workspaces.
 export function BottomPanel() {
   const windows = useWindowStore((s) => s.windows)
   const current = useWindowStore((s) => s.currentWorkspace)

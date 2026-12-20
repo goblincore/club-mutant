@@ -37,7 +37,7 @@
   box-shadow: inset 0 1px 0 #c5ff9055, inset 0 -1px 0 #000a;
 }
 .lx-top { top: 0; height: var(--lx-top-h); padding: 0 5px; border-bottom: 1px solid var(--lx-line); }
-.lx-bottom { bottom: 0; height: var(--lx-bottom-h); justify-content: center; padding: 0 8px; border-top: 1px solid var(--lx-line); }
+.lx-bottom { bottom: 0; height: var(--lx-bottom-h); justify-content: center; align-items: flex-end; padding: 0 8px 10px; background: none; box-shadow: none; pointer-events: none; }
 .cde-root .lx-panel button {
   display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 9px; border: 1px solid var(--lx-line); border-radius: 2px;
   background: linear-gradient(#2f4f2a, #1a301a); color: inherit; font: inherit; cursor: inherit; outline: none;
@@ -79,27 +79,30 @@
 .lx-friends span { opacity: .8; }
 .lx-clock { padding: 0 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-/* ── Front panel (bottom) ── */
+/* ── Front panel: a floating dock ── */
 .lx-front {
-  display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 12px; max-width: 100%; box-sizing: border-box;
-  background: linear-gradient(#274622, #142814); border: 1px solid #000; border-radius: 4px;
-  box-shadow: inset 1px 1px 0 #a9d98a80, inset -1px -1px 0 #000, 0 3px 10px #0008;
+  display: flex; align-items: center; gap: 6px; height: 46px; padding: 0 8px; max-width: 100%; box-sizing: border-box; pointer-events: auto;
+  background: #12261aeb; border: 1px solid #b6ff6238; border-radius: 16px;
+  box-shadow: inset 0 1px 0 #ffffff26, 0 10px 28px #000a;
 }
-.lx-front-sep { align-self: stretch; margin: 6px 0; border-left: 1px solid #000; border-right: 1px solid #5a8043; }
-.lx-launchers { display: flex; gap: 4px; }
-.cde-root .lx-panel .lx-dock-btn {
-  position: relative; width: 44px; height: 40px; padding: 0; justify-content: center; border-radius: 3px; background: linear-gradient(#2d4d29, #182e18);
+.lx-front-sep { align-self: stretch; margin: 10px 2px; border-left: 1px solid #b6ff6224; }
+.lx-launchers { display: flex; gap: 2px; }
+.cde-root .lx-panel .lx-dock-btn, .cde-root .lx-panel .lx-space {
+  background: transparent; border: 0; box-shadow: none; border-radius: 10px;
 }
-.lx-dock-btn img { width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 2px 2px #000a); }
-.lx-dock-btn svg { width: 22px; height: 22px; }
-.lx-dock-btn i { position: absolute; left: 50%; bottom: 2px; width: 12px; height: 3px; margin-left: -6px; border-radius: 2px; background: transparent; }
-.lx-dock-btn[data-running] i { background: #4f7a3a; box-shadow: inset 0 1px 0 #fff4; }
+.cde-root .lx-panel .lx-dock-btn { position: relative; width: 40px; height: 38px; padding: 0; justify-content: center; }
+.cde-root .lx-panel .lx-dock-btn:hover, .cde-root .lx-panel .lx-space:hover { background: #b6ff6224; }
+.lx-dock-btn img { width: 30px; height: 30px; object-fit: contain; filter: drop-shadow(0 2px 2px #0009); transition: transform .12s; }
+.lx-dock-btn:hover img { transform: translateY(-2px) scale(1.06); }
+.lx-dock-btn svg { width: 20px; height: 20px; }
+.lx-dock-btn i { position: absolute; left: 50%; bottom: 1px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: transparent; }
+.lx-dock-btn[data-running] i { background: #8fb56a; }
 .lx-dock-btn[data-active] i { background: var(--lx-acid); box-shadow: 0 0 6px var(--lx-acid); }
-.lx-spaces { display: flex; gap: 3px; }
-.cde-root .lx-panel .lx-space { position: relative; min-width: 52px; height: 32px; justify-content: center; padding: 0 8px; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; }
-.cde-root .lx-panel .lx-space[aria-pressed="true"] { color: #0c1a08; background: linear-gradient(#b8ff69, #6fb836); box-shadow: inset 1px 1px 0 #f1ffd4, inset -1px -1px 0 #2d5a17; }
+.lx-spaces { display: flex; gap: 2px; }
+.cde-root .lx-panel .lx-space { position: relative; width: 28px; height: 28px; justify-content: center; padding: 0; font-size: 12px; font-variant-numeric: tabular-nums; }
+.cde-root .lx-panel .lx-space[aria-pressed="true"] { color: #0c1a08; background: var(--lx-acid); }
 .lx-space i { position: absolute; right: 4px; top: 4px; width: 4px; height: 4px; border-radius: 50%; background: transparent; }
-.lx-space i[data-occupied] { background: currentColor; opacity: .85; }
+.lx-space i[data-occupied] { background: currentColor; opacity: .75; }
 
 /* ── Windows: thick beveled frame, glossy titlebar ── */
 .lx-window {
@@ -167,7 +170,7 @@
   .lx-resize { display: none; }
   .cde-root .lx-panel .lx-task { flex-basis: 34px; } .lx-task span, .lx-clock { display: none; }
   .lx-front { gap: 4px; padding: 0 5px; } .lx-front-sep, .lx-spaces { display: none; } .lx-launchers { gap: 2px; }
-  .cde-root .lx-panel .lx-dock-btn { width: 38px; } .lx-dock-btn img { width: 28px; height: 28px; }
+  .cde-root .lx-panel .lx-dock-btn { width: 36px; } .lx-dock-btn img { width: 27px; height: 27px; }
   .lx-friends { font-size: 0; gap: 0; } .lx-friends span { font-size: 11px; margin-left: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .lx-icon picture { animation: none; } }
@@ -211,10 +214,11 @@
 /* Light mode: the dark design is inverted and its hue turned back, so the shell and every app
    interior follow without a second stylesheet. Pictures are counter-filtered to keep their colours.
    Shadows are removed from the filtered box and re-added after the inversion. */
-.lx-desktop[data-theme="light"] :is(.lx-panel, .lx-window, .cde-notification) { filter: invert(1) hue-rotate(180deg); }
+.lx-desktop[data-theme="light"] :is(.lx-top, .lx-front, .lx-window, .cde-notification) { filter: invert(1) hue-rotate(180deg); }
 .lx-desktop[data-theme="light"] .lx-window { box-shadow: inset 1px 1px 0 var(--lx-hi), inset -1px -1px 0 #000; filter: invert(1) hue-rotate(180deg) drop-shadow(0 10px 18px #0007); }
 .lx-desktop[data-theme="light"] .lx-window-active { filter: invert(1) hue-rotate(180deg) drop-shadow(0 14px 26px #000a); }
-.lx-desktop[data-theme="light"] .lx-panel { box-shadow: inset 0 1px 0 #c5ff9055; }
-.lx-desktop[data-theme="light"] .lx-front, .lx-desktop[data-theme="light"] .lx-menu, .lx-desktop[data-theme="light"] .cde-notification { box-shadow: inset 1px 1px 0 #8fb56a90, inset -1px -1px 0 #000; }
-.lx-desktop[data-theme="light"] :is(.lx-panel, .lx-window, .cde-notification) :is(img, picture, canvas, video, iframe, .lx-wallpaper-preview, .tt-wordmark svg) { filter: hue-rotate(180deg) invert(1); }
+.lx-desktop[data-theme="light"] .lx-top { box-shadow: inset 0 1px 0 #c5ff9055; }
+.lx-desktop[data-theme="light"] .lx-menu, .lx-desktop[data-theme="light"] .cde-notification { box-shadow: inset 1px 1px 0 #8fb56a90, inset -1px -1px 0 #000; }
+.lx-desktop[data-theme="light"] .lx-front { filter: invert(1) hue-rotate(180deg) drop-shadow(0 8px 16px #0007); box-shadow: inset 0 1px 0 #ffffff26; }
+.lx-desktop[data-theme="light"] :is(.lx-top, .lx-front, .lx-window, .cde-notification) :is(img, picture, canvas, video, iframe, .lx-wallpaper-preview, .tt-wordmark svg) { filter: hue-rotate(180deg) invert(1); }
 .lx-desktop[data-theme="light"] .lx-menu { background: #15281a; }
