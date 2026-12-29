@@ -127,7 +127,7 @@ var getProfileRpc = function (ctx, logger, nk, payload) {
   }
 
   return JSON.stringify({
-    user_id: account.user.id,
+    user_id: account.user.userId,
     username: account.user.username,
     display_name: account.user.displayName || '',
     avatar_url: account.user.avatarUrl || '',

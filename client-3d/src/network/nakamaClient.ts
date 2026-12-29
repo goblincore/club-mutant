@@ -557,7 +557,19 @@ export interface UserProfileData {
 export async function getUserProfile(userId: string): Promise<UserProfileData> {
   const session = await ensureSession()
   const result = await getClient().rpc(session, 'get_profile', { user_id: userId })
-  return result.payload as UserProfileData
+  const profile = result.payload as Partial<UserProfileData> | undefined
+  if (!profile || typeof profile !== 'object') {
+    throw new Error('Profile could not be loaded. Please try again.')
+  }
+  return {
+    // Older runtimes omitted this field by reading the browser SDK's `id`
+    // instead of the server runtime's `userId`. Keep those responses usable.
+    user_id: profile.user_id || userId,
+    username: profile.username ?? '',
+    display_name: profile.display_name ?? '',
+    avatar_url: profile.avatar_url ?? '',
+    metadata: profile.metadata ?? {},
+  }
 }
 
 // ── Direct Messaging API ────────────────────────────────────────────────────

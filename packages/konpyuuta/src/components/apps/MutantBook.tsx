@@ -33,7 +33,7 @@ function tilt(seed: string, range = 3): number {
   return ((Math.abs(h) % 1000) / 1000 - 0.5) * 2 * range
 }
 
-function Photo({ seed, src, large }: { seed: string; src?: string; large?: boolean }) {
+function Photo({ seed = 'guest', src, large }: { seed?: string; src?: string; large?: boolean }) {
   return (
     <div className={`gb-photo${large ? ' gb-photo-large' : ''}`} style={{ ['--tilt' as string]: `${tilt(seed, large ? 3 : 4).toFixed(2)}deg` }}>
       <i className="gb-tape" aria-hidden="true" />

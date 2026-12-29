@@ -204,6 +204,12 @@
 .lx-wallpaper canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; }
 .lx-icons { position: relative; z-index: 1; }
 
+/* Keep app recovery inside the affected window, with normal desktop controls. */
+.lx-app-error { display: flex; flex-direction: column; justify-content: center; gap: 12px; min-height: 100%; padding: 24px; color: var(--lx-ink); background: #0b150c; font-size: 12px; }
+.lx-app-error p { margin: 0; }
+.lx-app-error > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.cde-root .lx-app-error button { padding: 6px 12px; }
+
 /* Settings */
 .lx-settings { display: flex; flex-direction: column; gap: 14px; padding: 16px; overflow: auto; color: var(--lx-ink); background: #0b150c; font-size: 12px; line-height: 1.5; letter-spacing: 0; }
 .lx-settings fieldset { margin: 0; padding: 10px 14px 14px; border: 1px solid #5a804360; border-radius: 3px; }

@@ -6,6 +6,7 @@ import { useWindowStore, PANEL_TOP, PANEL_BOTTOM } from '../stores/windowStore'
 import { PORTAL_ICONS } from '../lib/socialIcons'
 import { AudioManager } from '../lib/audioManager'
 import { getStage } from '../lib/stage'
+import { AppErrorBoundary } from './AppErrorBoundary'
 
 const RESIZE_EDGES: ResizeEdge[] = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw']
 const GRAB = 96 // how much titlebar must stay reachable when dragged near an edge
@@ -64,7 +65,11 @@ export function Window({ id, children }: WindowProps) {
           <button className="lx-wbtn lx-wbtn-close" aria-label="Close" title="Close" onPointerDown={(e) => e.stopPropagation()} onClick={() => { AudioManager.windowClose(); close() }} />
         </div>
       </div>
-      <div className="lx-window-body">{children({ visible, active })}</div>
+      <div className="lx-window-body">
+        <AppErrorBoundary appName={win.title} onClose={close}>
+          {children({ visible, active })}
+        </AppErrorBoundary>
+      </div>
       {!win.maximized && RESIZE_EDGES.map((edge) => (
         <div key={edge} className={`lx-resize lx-resize-${edge}`} onPointerDown={handleResizeStart(edge, { position: win.position, size: win.size })} />
       ))}

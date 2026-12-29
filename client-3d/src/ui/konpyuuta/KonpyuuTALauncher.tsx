@@ -11,9 +11,13 @@ function PortalLoading({ failed, onRetry }: { failed?: boolean; onRetry?: () => 
   </div>
 }
 
-class PortalLoadBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
+class PortalLoadBoundary extends Component<{ children: ReactNode; fallback: ReactNode; active: boolean }, { failed: boolean }> {
   state = { failed: false }
   static getDerivedStateFromError() { return { failed: true } }
+  componentDidUpdate(previous: Readonly<typeof this.props>) {
+    // Returning to the club and reopening must also recover a failed shell.
+    if (this.state.failed && this.props.active && !previous.active) this.setState({ failed: false })
+  }
   render() { return this.state.failed ? this.props.fallback : this.props.children }
 }
 
@@ -28,7 +32,7 @@ export function KonpyuuTALauncher() {
   // Keep the shell's service lifecycle after first use, matching its previous
   // behavior. It renders null when closed; a club-only visit never imports it.
   if (!active && !opened) return null
-  return <PortalLoadBoundary key={attempt} fallback={active ? <PortalLoading failed onRetry={() => setAttempt((value) => value + 1)} /> : null}>
+  return <PortalLoadBoundary key={attempt} active={active} fallback={active ? <PortalLoading failed onRetry={() => setAttempt((value) => value + 1)} /> : null}>
     <Suspense fallback={active ? <PortalLoading /> : null}><Shell /></Suspense>
   </PortalLoadBoundary>
 }
