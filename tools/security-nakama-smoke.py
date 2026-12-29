@@ -49,6 +49,11 @@ checks = [
 for path, method, body, expected in checks:
     status, result = request(path, method, body, bearer)
     assert status == expected, (path, status, result)
+    if path == "/v2/rpc/get_profile":
+        profile = json.loads(result["payload"])
+        account_status, account = request("/v2/account", authorization=bearer)
+        assert account_status == 200, (account_status, account)
+        assert profile["user_id"] == account["user"]["id"], profile
     print(method, path, status)
 
 status, result = request("/v2/rpc/get_profile?http_key=local-private-runtime-key", "POST", "{}")
